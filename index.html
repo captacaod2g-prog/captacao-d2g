@@ -1,0 +1,2750 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Captação" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <title>Captação D2G</title>
+  <style>
+    @font-face { font-family: 'Figtree'; font-style: normal; font-weight: 300 900; font-display: swap; src: url(fonts/figtree-latin-wght-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+    @font-face { font-family: 'Figtree'; font-style: normal; font-weight: 300 900; font-display: swap; src: url(fonts/figtree-latin-ext-wght-normal.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1EFF, U+2C60-2C7F, U+A720-A7FF; }
+
+    /* Cores da marca D2G: laranja #DD6600 e cinza #636363 */
+    :root {
+      --brand: #dd6600;
+      --brand-hover: #c25900;
+      --brand-text: #a64d00;
+      --brand-soft: #fdf0e4;
+      --brand-line: #f3c9a2;
+      --grey: #636363;
+      --bg: #f3f3f2;
+      --surface: #ffffff;
+      --subtle: #f7f7f7;
+      --muted: #e9e9e8;
+      --ink: #222222;
+      --ink-2: #4a4a4a;
+      --ink-3: #6b6b6b;
+      --line: #e2e2e0;
+      --line-2: #cfcfcc;
+      --logo-o: #dd6600;
+      --logo-g: #636363;
+      --ok: #1f7a47;
+      --ok-soft: #e7f4ec;
+      --wa: #157f46;
+      --wa-hover: #10683a;
+      --warn: #8a5a00;
+      --warn-soft: #fff3d1;
+      --bad: #b3261e;
+      --bad-soft: #fdebea;
+      --info: #1d5f9e;
+      --info-soft: #e8f1fa;
+      --st-IDENTIFICADO: #a9a9a6;
+      --st-CONTATO_INICIADO: #636363;
+      --st-VISITA_AGENDADA: #f2a65e;
+      --st-NEGOCIACAO: #dd6600;
+      --st-CAPTADO: #1f7a47;
+      --st-DESCARTADO: #b3261e;
+      --shadow: 0 1px 2px rgba(34,34,34,.06);
+      --shadow-lift: 0 10px 28px -12px rgba(34,34,34,.28);
+      --nav-w: 244px;
+      --bar-h: 64px;
+      --safe-b: env(safe-area-inset-bottom, 0px);
+      --safe-t: env(safe-area-inset-top, 0px);
+    }
+    html.dark {
+      --brand-hover: #f07a14;
+      --brand-text: #ffa452;
+      --brand-soft: #3a2614;
+      --brand-line: #7a4715;
+      --bg: #161615;
+      --surface: #212120;
+      --subtle: #2a2a29;
+      --muted: #353533;
+      --ink: #f2f2f0;
+      --ink-2: #d0d0cd;
+      --ink-3: #a5a5a1;
+      --line: #353533;
+      --line-2: #4a4a47;
+      --logo-g: #c4c4c1;
+      --ok: #62c98c;
+      --ok-soft: #17301f;
+      --warn: #f2c14e;
+      --warn-soft: #35290c;
+      --bad: #ff8a80;
+      --bad-soft: #3a1c1a;
+      --info: #8cc2f0;
+      --info-soft: #162a3d;
+      --st-CONTATO_INICIADO: #8d8d8a;
+      --st-CAPTADO: #3fae6e;
+      --shadow: none;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body { font-family: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.45; font-size: 15px; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    body.modal-open { overflow: hidden; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { background: none; border: 0; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; -webkit-tap-highlight-color: transparent; }
+    svg { display: block; flex-shrink: 0; }
+    .hidden { display: none !important; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    :focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+    .ico { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .ico.sm { width: 16px; height: 16px; }
+    .ico.fill { fill: currentColor; stroke: none; }
+    .logo { width: 74px; height: 38px; }
+
+    /* ---------- Estrutura ---------- */
+    .topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 12px; padding: calc(10px + var(--safe-t)) 16px 10px; background: var(--surface); border-bottom: 1px solid var(--line); }
+    .topbar .logo { width: 62px; height: 32px; }
+    .topbar-name { font-weight: 700; font-size: 1.02rem; border-left: 1px solid var(--line-2); padding-left: 12px; line-height: 1.2; }
+    .top-sync { margin-left: auto; display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line-2); font-size: .8rem; font-weight: 600; color: var(--ink-2); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line-2); }
+    [data-state="ok"] .dot { background: var(--ok); }
+    [data-state="busy"] .dot { background: var(--brand); animation: pulse 1s infinite alternate; }
+    [data-state="error"] .dot { background: var(--bad); }
+    @keyframes pulse { to { opacity: .3; } }
+    .main { max-width: 1320px; margin: 0 auto; padding: 16px 16px calc(var(--bar-h) + 40px + var(--safe-b)); display: flex; flex-direction: column; gap: 14px; }
+    .main > * { min-width: 0; }
+    .page-head h1 { font-size: 1.6rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
+    .page-head p { color: var(--ink-3); font-size: .9rem; }
+    .page-head p:first-letter { text-transform: uppercase; }
+
+    /* ---------- Navegação ---------- */
+    .nav { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(5, 1fr); align-items: end; background: var(--surface); border-top: 1px solid var(--line); padding: 0 4px var(--safe-b); }
+    .nav-brand, .nav > .btn-new { display: none; }
+    .nav-views { display: contents; }
+    .nav-item { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: var(--bar-h); font-size: .72rem; font-weight: 600; color: var(--ink-3); }
+    .nav-item.active { color: var(--brand-text); }
+    .nav-item.active::before { content: ''; position: absolute; top: -1px; width: 30px; height: 3px; border-radius: 0 0 3px 3px; background: var(--brand); }
+    #btnViewCards { order: 1; } #btnViewKanban { order: 2; } .fab { order: 3; } #btnViewToday { order: 4; } #btnMore { order: 5; }
+    .fab { justify-self: center; align-self: start; margin-top: -18px; width: 58px; height: 58px; border-radius: 20px; background: var(--brand); color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 18px -6px rgba(221,102,0,.65), 0 0 0 5px var(--surface); }
+    .fab .ico { width: 28px; height: 28px; stroke-width: 2.6; }
+    .fab:active { transform: scale(.95); }
+    .nav-badge { position: absolute; top: 8px; left: calc(50% + 5px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--bad); color: #fff; font-size: .68rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+    html.dark .nav-badge { color: #2a0b09; }
+    .nav-tools { display: none; position: absolute; left: 8px; right: 8px; bottom: calc(100% + 10px); padding: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-lift); max-height: 70vh; overflow-y: auto; }
+    .nav-tools.open { display: flex; flex-direction: column; animation: up .18s ease-out; }
+    .tool { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 46px; padding: 0 12px; border-radius: 12px; font-weight: 600; text-align: left; color: var(--ink-2); text-decoration: none; }
+    .tool:hover { background: var(--subtle); color: var(--ink); }
+    .tool .dot { margin-left: auto; }
+    .scrim { position: fixed; inset: 0; z-index: 25; background: rgba(20,20,20,.35); }
+
+    /* ---------- Avisos ---------- */
+    .banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 14px; background: var(--warn-soft); color: var(--warn); font-size: .86rem; }
+    .banner.info { background: var(--info-soft); color: var(--info); }
+    .banner-text { display: flex; gap: 10px; align-items: flex-start; flex: 1 1 240px; }
+    .banner-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .banner button { min-height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid currentColor; font-weight: 700; font-size: .8rem; }
+
+    /* ---------- Resumo / funil ---------- */
+    .summary { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px; box-shadow: var(--shadow); }
+    .summary-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; }
+    .summary-label { display: block; font-size: .84rem; color: var(--ink-3); font-weight: 600; }
+    .summary-value { display: block; font-size: 1.9rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .summary-sub { font-size: .84rem; color: var(--ink-3); }
+    .funnel { display: flex; gap: 3px; height: 14px; margin: 12px 0; border-radius: 7px; overflow: hidden; background: var(--muted); }
+    .funnel button { min-width: 10px; background: var(--c); transition: flex-grow .4s ease, filter .15s; flex-basis: 0; }
+    .funnel button:hover { filter: brightness(1.12); }
+    .funnel button:focus-visible { outline-offset: -3px; outline-color: var(--ink); }
+    .kpis { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 4px; }
+    .kpi { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; text-align: left; padding: 8px; border-radius: 12px; border: 1px solid transparent; }
+    .kpi:hover { background: var(--subtle); }
+    .kpi.active { background: var(--brand-soft); border-color: var(--brand-line); }
+    .kpi strong { font-size: 1.35rem; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .kpi span { font-size: .74rem; color: var(--ink-3); font-weight: 600; line-height: 1.2; }
+    .kpi.active span { color: var(--brand-text); }
+
+    /* ---------- Busca e filtros ---------- */
+    .toolbar { display: flex; flex-direction: column; gap: 10px; }
+    .search-line { display: flex; gap: 8px; }
+    .search { position: relative; flex: 1; min-width: 0; }
+    .search > .ico { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--ink-3); pointer-events: none; }
+    .search input { width: 100%; height: 46px; padding: 0 44px 0 42px; border-radius: 13px; border: 1px solid var(--line-2); background: var(--surface); font-size: 16px; -webkit-appearance: none; appearance: none; }
+    .search input::-webkit-search-cancel-button { display: none; }
+    .search button { position: absolute; right: 4px; top: 4px; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; color: var(--ink-3); }
+    .filter-toggle { position: relative; height: 46px; padding: 0 14px; display: inline-flex; align-items: center; gap: 8px; border-radius: 13px; border: 1px solid var(--line-2); background: var(--surface); font-weight: 600; font-size: .86rem; }
+    .filter-toggle[aria-expanded="true"] { border-color: var(--brand); color: var(--brand-text); }
+    .count-pill { min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--brand); color: #fff; font-size: .72rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+    .filters { display: none; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .filters.open { display: grid; }
+    .filter-select { width: 100%; min-width: 0; height: 44px; padding: 0 10px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--surface); font-size: 16px; text-overflow: ellipsis; }
+    .chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; margin: 0 -16px; padding: 2px 16px; }
+    .chips::-webkit-scrollbar { display: none; }
+    .type-chip { flex-shrink: 0; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface); font-size: .84rem; font-weight: 600; color: var(--ink-2); }
+    .type-chip.active { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+    .results { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: .84rem; color: var(--ink-3); }
+    .results-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill-btn { min-height: 34px; padding: 0 12px; border-radius: 999px; font-size: .8rem; font-weight: 700; border: 1px solid currentColor; }
+    .pill-btn.bad { color: var(--bad); background: var(--bad-soft); }
+    .pill-btn.info { color: var(--info); background: var(--info-soft); }
+    .pill-btn.plain { color: var(--brand-text); }
+
+    /* ---------- Cartões ---------- */
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 12px; }
+    .lead-card { position: relative; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; transition: box-shadow .18s, border-color .18s; }
+    .lead-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--c); }
+    @media (hover: hover) { .lead-card:hover { box-shadow: var(--shadow-lift); border-color: var(--line-2); } }
+    .card-body { flex: 1; padding: 14px 14px 12px 18px; cursor: pointer; display: flex; flex-direction: column; gap: 9px; }
+    .card-body:focus-visible { outline-offset: -3px; border-radius: 14px; }
+    .card-head { display: flex; gap: 11px; align-items: flex-start; }
+    .type-tile { width: 40px; height: 40px; border-radius: 11px; background: var(--brand-soft); color: var(--brand-text); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .card-title-box { min-width: 0; flex: 1; }
+    .card-title { font-size: 1.08rem; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
+    .card-kind, .card-address { font-size: .84rem; color: var(--ink-3); overflow-wrap: anywhere; }
+    .card-price-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+    .card-price { font-size: 1.22rem; font-weight: 800; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .card-price.empty { font-size: .9rem; font-weight: 600; color: var(--ink-3); }
+    .specs { display: flex; flex-wrap: wrap; gap: 12px; font-size: .82rem; color: var(--ink-2); }
+    .spec { display: inline-flex; align-items: center; gap: 4px; }
+    .spec .ico { color: var(--ink-3); }
+    .card-owner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; font-size: .86rem; font-weight: 600; }
+    .card-owner small { font-size: .82rem; font-weight: 500; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .badge-due, .badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 7px; font-size: .76rem; font-weight: 700; background: var(--info-soft); color: var(--info); }
+    .badge-due.today { background: var(--warn-soft); color: var(--warn); }
+    .badge-due.overdue { background: var(--bad-soft); color: var(--bad); }
+    .badge.ok { background: var(--ok-soft); color: var(--ok); }
+    .badge.neutral { background: var(--muted); color: var(--ink-2); }
+    .card-notes { font-size: .84rem; color: var(--ink-2); background: var(--subtle); border-radius: 10px; padding: 8px 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+    .card-actions { display: flex; align-items: center; gap: 8px; padding: 10px 12px 12px 18px; border-top: 1px solid var(--line); }
+    .status-select { flex: 1; min-width: 0; height: 42px; padding: 0 8px; border-radius: 11px; border: 1px solid var(--line-2); background: var(--surface); font-size: .84rem; font-weight: 700; text-overflow: ellipsis; }
+    .icon-btn { width: 42px; height: 42px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 11px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink-2); text-decoration: none; }
+    .icon-btn:hover { border-color: var(--brand); color: var(--brand-text); }
+    .btn-wa { min-height: 42px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 14px; border-radius: 11px; background: var(--wa); color: #fff; font-weight: 700; font-size: .86rem; text-decoration: none; }
+    .btn-wa:hover { background: var(--wa-hover); }
+    .disabled { opacity: .4; pointer-events: none; }
+
+    /* ---------- Funil (Kanban) ---------- */
+    .stage-tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px 10px; padding: 2px 16px; }
+    .stage-tabs button { flex-shrink: 0; display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: .8rem; font-weight: 600; }
+    .stage-tabs i, .col-head i { width: 9px; height: 9px; border-radius: 3px; background: var(--c); }
+    .board { display: flex; gap: 12px; overflow-x: auto; margin: 0 -16px; padding: 0 16px 10px; scroll-snap-type: x mandatory; scroll-padding-left: 16px; -webkit-overflow-scrolling: touch; }
+    .col { flex: 0 0 min(84vw, 310px); scroll-snap-align: start; display: flex; flex-direction: column; gap: 8px; padding: 8px; border-radius: 16px; background: var(--muted); min-height: 160px; }
+    .col.drop { outline: 2px dashed var(--brand); background: var(--brand-soft); }
+    .col-head { display: flex; align-items: center; gap: 8px; padding: 4px 6px; font-weight: 700; font-size: .9rem; }
+    .col-head b { margin-left: auto; font-size: .82rem; color: var(--ink-3); }
+    .col-sum { padding: 0 6px; margin-top: -8px; font-size: .78rem; color: var(--ink-3); }
+    .col-empty { padding: 22px 10px; text-align: center; font-size: .82rem; color: var(--ink-3); border: 1px dashed var(--line-2); border-radius: 12px; }
+    .mini { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px; cursor: pointer; display: flex; flex-direction: column; gap: 6px; box-shadow: var(--shadow); }
+    .mini[draggable="true"] { cursor: grab; }
+    .mini.dragging { opacity: .4; }
+    .mini-title { font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
+    .mini small { font-size: .8rem; color: var(--ink-3); }
+    .mini-price { font-weight: 800; font-variant-numeric: tabular-nums; }
+    .mini-actions { display: flex; gap: 6px; margin-top: 2px; }
+    .mini-actions .status-select { height: 38px; font-size: .78rem; }
+    .mini-actions .icon-btn { width: 38px; height: 38px; }
+    .mini-actions .btn-wa { min-height: 38px; width: 38px; padding: 0; }
+
+    /* ---------- Hoje ---------- */
+    .today-view { display: flex; flex-direction: column; gap: 20px; max-width: 820px; width: 100%; }
+    .today-view h2 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; display: flex; gap: 8px; align-items: baseline; }
+    .today-view h2 span { font-size: .84rem; color: var(--ink-3); font-weight: 600; }
+    .today-view ul { list-style: none; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+    .task { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 14px; border-top: 1px solid var(--line); }
+    .task:first-child { border-top: 0; }
+    .task .card-body-trigger { flex: 1 1 230px; min-width: 0; cursor: pointer; display: flex; flex-direction: column; gap: 3px; align-items: flex-start; }
+    .task strong { line-height: 1.25; overflow-wrap: anywhere; }
+    .task small { font-size: .82rem; color: var(--ink-3); }
+    .task-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .task-actions .text-btn { min-height: 42px; padding: 0 12px; border-radius: 11px; border: 1px solid var(--line-2); font-size: .82rem; font-weight: 700; }
+
+    .empty { text-align: center; padding: 40px 20px; border: 1px dashed var(--line-2); border-radius: 18px; background: var(--surface); }
+    .empty h3 { font-size: 1.1rem; }
+    .empty p { color: var(--ink-3); margin: 6px auto 16px; max-width: 34ch; }
+
+    /* ---------- Botões ---------- */
+    .btn-save, .btn-secondary, .btn-danger, .btn-new { min-height: 46px; padding: 0 20px; border-radius: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
+    .btn-save, .btn-new { background: var(--brand); color: #fff; }
+    .btn-save:hover, .btn-new:hover { background: #c25900; }
+    .btn-secondary { border: 1px solid var(--line-2); background: var(--surface); }
+    .btn-secondary:hover { background: var(--subtle); }
+    .btn-danger { background: #b3261e; color: #fff; }
+    .btn-chip-small { min-height: 38px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface); font-size: .82rem; font-weight: 700; color: var(--ink-2); display: inline-flex; align-items: center; gap: 6px; }
+    .btn-chip-small:hover { border-color: var(--brand); color: var(--brand-text); }
+    .btn-link-danger { color: var(--bad); font-weight: 700; font-size: .86rem; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 6px; }
+
+    /* ---------- Janelas ---------- */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 50; display: flex; align-items: flex-end; justify-content: center; background: rgba(18,18,18,.55); animation: fade .15s ease-out; }
+    .modal-panel { width: 100%; max-width: 700px; max-height: 94vh; max-height: 94dvh; display: flex; flex-direction: column; background: var(--surface); border-radius: 22px 22px 0 0; overflow: hidden; animation: up .22s ease-out; }
+    .modal-panel:focus { outline: none; }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 12px 12px 18px; border-bottom: 1px solid var(--line); border-top: 4px solid var(--brand); }
+    .modal-header h2, .modal-header h3 { font-size: 1.15rem; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
+    .modal-header p { font-size: .82rem; color: var(--ink-3); }
+    .modal-close { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--ink-3); flex-shrink: 0; }
+    .modal-close:hover { background: var(--subtle); color: var(--ink); }
+    .modal-body { overflow-y: auto; overscroll-behavior: contain; padding: 18px 18px calc(18px + var(--safe-b)); display: flex; flex-direction: column; gap: 20px; }
+    .modal-body > * { flex-shrink: 0; }
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; padding: 20px; }
+      .modal-panel { border-radius: 20px; }
+      #detailModal { justify-content: flex-end; align-items: stretch; padding: 0; }
+      #detailModal .modal-panel { max-width: 540px; max-height: none; height: 100%; border-radius: 0; animation: side .22s ease-out; }
+    }
+    @keyframes fade { from { opacity: 0; } }
+    @keyframes up { from { transform: translateY(24px); opacity: .4; } }
+    @keyframes side { from { transform: translateX(40px); opacity: .4; } }
+
+    /* ---------- Formulário ---------- */
+    .group { display: flex; flex-direction: column; gap: 12px; border: 0; min-width: 0; }
+    .group-title { font-size: 1rem; font-weight: 800; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .form-label { display: block; font-size: .83rem; font-weight: 600; color: var(--ink-2); margin-bottom: 5px; }
+    .form-input, .form-select, .form-textarea { width: 100%; min-width: 0; min-height: 46px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--surface); font-size: 16px; }
+    .form-input[type="date"], .form-input[type="time"] { -webkit-appearance: none; appearance: none; display: block; }
+    .form-textarea { padding: 11px 12px; resize: vertical; }
+    .form-input[type="file"] { padding: 10px; font-size: .84rem; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+    .field-hint { font-size: .8rem; color: var(--ink-3); }
+    .field-hint.warn { color: var(--warn); font-weight: 600; }
+    .field-hint:empty { display: none; }
+    .grid-2, .grid-3, .grid-specs { display: grid; gap: 12px; grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+    .span-all { grid-column: 1 / -1; }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    @media (min-width: 560px) { .grid-specs { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+    @media (max-width: 420px) { .grid-2.stack { grid-template-columns: minmax(0,1fr); } }
+    .prop-type-grid { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 6px; }
+    .prop-type-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: 68px; padding: 6px 2px; border-radius: 13px; border: 1px solid var(--line-2); font-size: .72rem; font-weight: 700; color: var(--ink-2); line-height: 1.15; text-align: center; overflow-wrap: anywhere; }
+    .prop-type-btn .ico { width: 23px; height: 23px; }
+    .prop-type-btn.selected { border-color: var(--brand); background: var(--brand-soft); color: var(--brand-text); box-shadow: inset 0 0 0 1px var(--brand); }
+    .bairro-row { display: flex; gap: 8px; align-items: center; }
+    .bairro-row .form-input { flex: 1; }
+    .follow-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .box { padding: 14px; border-radius: 14px; background: var(--subtle); display: flex; flex-direction: column; gap: 12px; }
+    details.more { border: 1px solid var(--line); border-radius: 14px; }
+    details.more summary { list-style: none; cursor: pointer; min-height: 52px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-weight: 700; }
+    details.more summary::-webkit-details-marker { display: none; }
+    details.more summary .ico { transition: transform .2s; }
+    details.more[open] summary .ico { transform: rotate(180deg); }
+    details.more > div { padding: 0 14px 14px; display: flex; flex-direction: column; gap: 12px; }
+    .checks-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .check-pill { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--surface); font-size: .86rem; font-weight: 600; cursor: pointer; }
+    .check-pill input { width: 19px; height: 19px; accent-color: var(--brand); }
+    .modal-footer { position: sticky; bottom: calc(-18px - var(--safe-b)); margin: 0 -18px calc(-18px - var(--safe-b)); padding: 12px 18px calc(12px + var(--safe-b)); background: var(--surface); border-top: 1px solid var(--line); display: flex; gap: 10px; justify-content: flex-end; z-index: 2; }
+    .modal-footer .btn-save { flex: 1; }
+
+    /* ---------- Detalhes ---------- */
+    .detail-owner { font-size: 1.15rem; font-weight: 800; overflow-wrap: anywhere; }
+    .detail-address { font-size: .9rem; color: var(--ink-3); overflow-wrap: anywhere; }
+    .detail-phone { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; }
+    .detail-phone span:first-child { font-weight: 700; font-variant-numeric: tabular-nums; }
+    .copy-btn { width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; border-radius: 9px; color: var(--ink-3); }
+    .detail-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .detail-actions > * { flex: 1 1 auto; }
+    .stages { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 3px; }
+    .stages button { display: flex; flex-direction: column; gap: 6px; align-items: stretch; font-size: .72rem; font-weight: 600; color: var(--ink-3); text-align: center; line-height: 1.2; min-height: 48px; overflow-wrap: anywhere; }
+    .stages button i { height: 9px; background: var(--muted); border-radius: 3px; transition: background .25s; }
+    .stages button.done i { background: var(--brand-line); }
+    .stages button.current i { background: var(--c); }
+    .stages button.current { color: var(--ink); font-weight: 800; }
+    @media (max-width: 380px) { .stages button { font-size: .64rem; } .kpi { padding: 8px 5px; } .kpi span { font-size: .66rem; } }
+    .detail-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 1px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+    .metric-box { padding: 10px 12px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
+    .metric-box > span { display: block; font-size: .78rem; color: var(--ink-3); }
+    .metric-box > div { font-weight: 700; overflow-wrap: anywhere; }
+    .notes-highlight { padding: 13px 14px; border-radius: 14px; background: var(--subtle); display: flex; flex-direction: column; gap: 8px; }
+    .notes-highlight p { white-space: pre-line; overflow-wrap: anywhere; }
+    .log-list { list-style: none; display: flex; flex-direction: column; }
+    .timeline .log-item { position: relative; padding: 0 0 12px 20px; font-size: .86rem; overflow-wrap: anywhere; }
+    .timeline .log-item::before { content: ''; position: absolute; left: 3px; top: 5px; width: 8px; height: 8px; border-radius: 50%; background: var(--brand); }
+    .timeline .log-item::after { content: ''; position: absolute; left: 6.5px; top: 16px; bottom: 0; width: 1px; background: var(--line-2); }
+    .timeline .log-item:last-child::after { display: none; }
+    .log-date { display: block; font-size: .76rem; color: var(--ink-3); }
+    #cloudBackupBox .log-item { padding: 8px 10px; border-radius: 11px; background: var(--subtle); }
+
+    .toast-box { position: fixed; z-index: 70; left: 50%; transform: translateX(-50%); bottom: calc(var(--bar-h) + 30px + var(--safe-b)); width: max-content; max-width: calc(100vw - 24px); display: flex; align-items: center; gap: 14px; padding: 11px 14px 11px 18px; border-radius: 14px; background: #262626; color: #fff; font-size: .88rem; font-weight: 600; box-shadow: var(--shadow-lift); border: 1px solid #444; }
+    .toast-box button { color: #ffa452; font-weight: 800; min-height: 32px; padding: 0 6px; flex-shrink: 0; }
+
+    /* ---------- Tablet e computador ---------- */
+    @media (min-width: 640px) {
+      .filters { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); }
+      .filter-toggle { display: none; }
+      .kpi { padding: 8px 12px; }
+      .kpi span { font-size: .82rem; }
+    }
+    @media (min-width: 960px) {
+      body { padding-left: var(--nav-w); }
+      .topbar { display: none; }
+      .main { padding: 28px 32px 48px; gap: 16px; }
+      .nav { top: 0; right: auto; width: var(--nav-w); display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 20px 14px; border-top: 0; border-right: 1px solid var(--line); overflow-y: auto; }
+      .nav-brand { display: flex; align-items: center; gap: 12px; padding: 0 8px 18px; }
+      .nav-brand .logo { width: 86px; height: 44px; }
+      .nav-brand span { font-weight: 700; border-left: 1px solid var(--line-2); padding-left: 12px; line-height: 1.2; font-size: .95rem; }
+      .nav > .btn-new { display: inline-flex; margin-bottom: 14px; flex-shrink: 0; }
+      .nav-views { display: flex; flex-direction: column; gap: 2px; }
+      .nav-item { flex-direction: row; justify-content: flex-start; gap: 12px; height: 46px; padding: 0 12px; border-radius: 12px; font-size: .95rem; }
+      .nav-item:hover { background: var(--subtle); }
+      .nav-item.active { background: var(--brand-soft); }
+      .nav-item.active::before { left: -14px; top: 9px; width: 4px; height: 28px; border-radius: 0 4px 4px 0; }
+      .nav-badge { position: static; margin-left: auto; }
+      #btnMore, .fab { display: none; }
+      .nav-tools { display: flex; flex-direction: column; position: static; margin-top: auto; padding: 14px 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; max-height: none; overflow: visible; flex-shrink: 0; }
+      .tool { min-height: 40px; font-size: .9rem; }
+      .scrim { display: none; }
+      .chips, .stage-tabs { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; flex-wrap: wrap; }
+      .stage-tabs { display: none; }
+      .board { margin: 0; padding: 0 0 10px; scroll-snap-type: none; }
+      .col { flex: 1 1 0; min-width: 176px; }
+      .mini-actions { flex-wrap: wrap; }
+      .mini-actions .status-select { flex: 1 0 100%; }
+      .mini-actions .icon-btn, .mini-actions .btn-wa { flex: 1; width: auto; }
+      .summary { padding: 20px 22px; }
+      .toast-box { bottom: 24px; left: calc(50% + var(--nav-w) / 2); }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+    @media print { .nav, .topbar, .toolbar, .toast-box { display: none !important; } body { padding: 0; } }
+  </style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 9.5V21h5v-6h4v6h5V9.5"/></symbol><symbol id="i-apt" viewBox="0 0 24 24"><path d="M6 21V4a1 1 0 011-1h10a1 1 0 011 1v17M4 21h16M9.5 7h1M13.5 7h1M9.5 11h1M13.5 11h1M10.5 21v-5h3v5"/></symbol><symbol id="i-lot" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4-8 4zM4 8v8l8 4 8-4V8M12 12v8"/></symbol><symbol id="i-area" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol><symbol id="i-shop" viewBox="0 0 24 24"><path d="M4 4h16l1 5a3 3 0 01-6 0 3 3 0 01-6 0 3 3 0 01-6 0zM5 12v9h14v-9M10 21v-5h4v5"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="7" rx="2"/><rect x="3.5" y="14" width="17" height="6" rx="2"/></symbol><symbol id="i-board" viewBox="0 0 24 24"><rect x="3.5" y="4" width="4.5" height="16" rx="1.5"/><rect x="10" y="4" width="4.5" height="11" rx="1.5"/><rect x="16.5" y="4" width="4" height="7" rx="1.5"/></symbol><symbol id="i-today" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17M8.5 15l2.3 2.2 4.5-4.3"/></symbol><symbol id="i-more" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol><symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 00-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0014.5 4.5L20 16M20 20v-4h-4"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6zM9 12l2.2 2.200L15.500 10"/></symbol><symbol id="i-sheet" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h7M12.500 13v4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.500A8 8 0 019.500 4 8 8 0 1020 14.500z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M19 5l-1.500 1.500M6.500 17.500L5 19"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l1.500 5-2.500 1.500a12 12 0 005.500 5.500L15 13.500l5 1.500v4a2 2 0 01-2 2A15 15 0 013 6a2 2 0 012-2z"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11.500a7 7 0 0114 0C19 15 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></symbol><symbol id="i-route" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.500 6.500l4 4"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h8"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol><symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 19v-9M3 15h18v4M21 15v-2a4 4 0 00-4-4h-6v6"/><circle cx="7" cy="11.500" r="1.800"/></symbol><symbol id="i-bath" viewBox="0 0 24 24"><path d="M3 12h18v2a5 5 0 01-5 5H8a5 5 0 01-5-5zM6 12V6a2 2 0 014 0M7 19l-1 2M17 19l1 2"/></symbol><symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16V11l2-5h10l2 5v5zM5 11h14M7 16v3M17 16v3M8 13.500h.01M16 13.500h.01"/></symbol><symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3 17L17 3l4 4L7 21zM7 13l2 2M10 10l2 2M13 7l2 2"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.500v.500"/></symbol><symbol id="i-install" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></symbol><symbol id="logo-d2g" viewBox="10 12 612 310"><path style="fill:var(--logo-o)" fill-rule="evenodd" d="M395.5 67.8Q389.2 53.5 381.2 45.2Q373.3 37 363.6 30.8Q353.8 24.7 345 21.4Q336.2 18.2 327.3 18.1Q318.5 18 315.5 16.7Q312.5 15.3 308 16.7Q303.5 18 294.8 18.1Q286.2 18.2 272.1 24.2Q258 30.3 249.2 37.7Q240.3 45 231 56.8L221.7 68.5L204.3 55.3Q187 42.2 172.8 36.2Q158.7 30.2 145.9 28.5Q133.2 26.8 130 25.4Q126.8 24 70.7 24.3Q14.5 24.7 13.2 27.4Q12 30.2 12.8 128.8L13.5 227.3L17.1 227.4Q20.7 227.5 43.7 218.3Q66.7 209.2 69.1 206.9Q71.5 204.7 72.4 144.1L73.3 83.5L101 83.8Q128.7 84 137.2 86.8Q145.8 89.7 154.5 95.2Q163.2 100.8 168.1 105.9Q173 111 178.2 120.8Q183.3 130.5 186.2 144Q189 157.5 189 166.9Q189 176.3 187.5 180.7Q186 185 185.9 191Q185.8 197 181.1 207.8Q176.3 218.7 169.2 227.1Q162.2 235.5 153.7 240.7Q145.2 245.8 134.9 249Q124.7 252.2 69.4 252.5Q14.2 252.8 13.1 256Q12 259.2 12.4 284.9L12.8 310.7L70.2 311.2Q127.7 311.8 136.2 310.2Q144.7 308.7 162 302.4Q179.3 296.2 187.2 291.6Q195.2 287 205 279.1L214.8 271.2L216.4 272.6Q218 274 218 291Q218 308 219.7 309.8Q221.3 311.7 312 311.2L402.7 310.7L403.2 305Q403.8 299.3 402.6 297.1Q401.3 294.8 357.8 278Q314.2 261.2 307.1 257.3L300 253.5L304.5 247.5Q309 241.5 336.2 215.2Q363.3 188.8 376.2 173.1Q389.2 157.3 395.5 142Q401.8 126.7 401.8 104.4Q401.8 82.2 395.5 67.8ZM315.8 75.2Q324 77.5 329.9 83.4Q335.8 89.3 337.8 95.2Q339.8 101.2 339.4 111.1Q339 121 336.5 127.8Q334 134.5 325.7 145.3Q317.3 156.2 285.7 188.1Q254 220 248.6 224L243.2 228L247.5 209.4Q251.8 190.8 251.8 166.4Q251.8 142 248.9 132Q246 122 246.2 118.8Q246.3 115.7 247.9 114.8Q249.5 113.8 259 114.6L268.5 115.3L273.4 102.4Q278.3 89.5 282.5 84.7Q286.7 79.8 291.4 77.2Q296.2 74.7 301.8 73.8Q307.5 73 315.8 75.2Z"/><path style="fill:var(--logo-g)" fill-rule="evenodd" d="M491.8 17.8Q485.2 17.8 475.8 21.1Q466.3 24.3 449.2 33.7Q432.2 43 423.4 51.8L414.7 60.5L417.2 67.5Q419.8 74.5 419.9 80.6Q420 86.7 421.5 90.1Q423 93.5 423 104.9Q423 116.3 418.3 133.6Q413.7 150.8 408.9 160.3Q404.2 169.8 392.7 184.8L381.2 199.8L381.2 205.4Q381.2 211 384.1 221.6Q387 232.2 393.3 244.7Q399.7 257.2 408.2 268.9Q416.8 280.7 421.5 285.2Q426.2 289.8 435.4 296Q444.7 302.2 457.2 308.6Q469.7 315 473.5 315Q477.3 315 486.1 317.9Q494.8 320.8 520.4 320.8Q546 320.8 549.2 319.3Q552.5 317.8 558.6 318Q564.7 318.2 567.1 316.6Q569.5 315 582.3 312Q595.2 309 607.2 302.8Q619.3 296.5 620.1 295.2Q620.8 293.8 620.8 286.3Q620.8 278.8 619.3 275.6Q617.8 272.3 617.3 208.7L616.8 145L610.8 146Q604.7 147 599.8 149.8Q594.8 152.7 554.2 168.3L513.7 184L513.3 189.4Q513 194.8 514 196.2Q515 197.7 536.2 197.8Q557.3 197.8 558.9 198.8Q560.5 199.7 560.8 224L561 248.3L558.4 251.5Q555.8 254.7 550.6 256.3Q545.3 258 524.9 258Q504.5 258 494.8 254.8Q485 251.7 479.7 248.2Q474.3 244.8 468.7 239.2Q463 233.5 456.6 222.2Q450.2 210.8 447 199.6Q443.8 188.3 443.8 169.4Q443.8 150.5 447 139.2Q450.2 128 455.1 118.2Q460 108.3 468.8 99.8Q477.5 91.2 482.2 87.9Q487 84.7 495.2 81.3Q503.5 78 518.4 77.9Q533.3 77.8 536.2 79.4Q539.2 81 543.6 80.5L548 80L553.9 74.3Q559.8 68.7 560.9 66Q562 63.3 569.9 55.5Q577.8 47.7 582.4 41.3Q587 35 585.8 33Q584.7 31 578.1 27.7Q571.5 24.3 560.8 21.2Q550 18.2 543.2 18Q536.5 17.8 534.1 16.2Q531.7 14.7 517.4 14.7Q503.2 14.7 500.8 16.2Q498.3 17.8 491.8 17.8Z"/></symbol></svg>
+<header class="topbar">
+  <svg class="logo" viewBox="10 12 612 310" role="img" aria-label="D2G Consultoria Imobiliária"><use href="#logo-d2g"/></svg><span class="topbar-name">Captação</span>
+  <button id="topSync" class="top-sync hidden" type="button"><span class="dot"></span><span id="topSyncLabel">Sincronizar</span></button>
+</header>
+
+<nav class="nav" aria-label="Navegação principal">
+  <div class="nav-brand"><svg class="logo" viewBox="10 12 612 310" role="img" aria-label="D2G Consultoria Imobiliária"><use href="#logo-d2g"/></svg><span>Captação<br>de imóveis</span></div>
+  <button id="btnNewLeadHeader" class="btn-new" type="button" title="Atalho: tecla N"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg><span>Nova captação</span></button>
+  <div class="nav-views">
+    <button id="btnViewCards" class="nav-item active" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-list"/></svg><span>Carteira</span></button>
+    <button id="btnViewKanban" class="nav-item" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-board"/></svg><span>Funil</span></button>
+    <button id="btnViewToday" class="nav-item" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-today"/></svg><span>Hoje</span><b id="todayBadge" class="nav-badge hidden"></b></button>
+  </div>
+  <button id="btnFloatingAdd" class="fab" type="button" aria-label="Nova captação"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg></button>
+  <button id="btnMore" class="nav-item" type="button" aria-expanded="false" aria-controls="navTools"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-more"/></svg><span>Mais</span></button>
+  <div id="navTools" class="nav-tools">
+    <button id="btnSync" class="tool hidden" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sync"/></svg><span id="syncLabel">Sincronizar</span><span class="dot"></span></button>
+    <button id="btnCalendar" class="tool" type="button" title="Enviar visitas e retornos para o Google Agenda"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"/></svg><span>Enviar para a Agenda</span></button>
+    <button id="btnOpenBackup" class="tool" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg><span>Backup</span></button>
+    <button id="btnExportCSV" class="tool" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sheet"/></svg><span>Baixar planilha (CSV)</span></button>
+    <button id="btnToggleTheme" class="tool" type="button"><svg id="iconSun" class="ico hidden" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sun"/></svg><svg id="iconMoon" class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moon"/></svg><span id="themeLabel">Modo escuro</span></button>
+    <button id="btnInstall" class="tool hidden" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-install"/></svg><span>Instalar o app</span></button>
+  </div>
+</nav>
+<div id="navScrim" class="scrim hidden"></div>
+
+<main class="main">
+  <div class="page-head"><h1 id="pageTitle">Carteira</h1><p id="pageSub"></p></div>
+
+  <div id="offlineBanner" class="banner info hidden" role="status"><div class="banner-text"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg><span>Sem internet. Pode cadastrar normalmente: fica salvo no aparelho e sincroniza depois.</span></div></div>
+  <div id="backupBanner" class="banner info hidden" role="status">
+    <div class="banner-text"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg><span id="backupBannerText">Faça um backup dos seus dados.</span></div>
+    <div class="banner-actions"><button id="btnBannerBackup" type="button">Fazer backup</button><button id="btnBannerSnooze" type="button">Lembrar amanhã</button></div>
+  </div>
+  <div id="seedBanner" class="banner hidden">
+    <div class="banner-text"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg><span>Estes são <strong>exemplos</strong> com telefones fictícios, para você testar.</span></div>
+    <button id="btnClearSeed" type="button">Limpar exemplos</button>
+  </div>
+
+  <section id="summary" class="summary" aria-label="Resumo da carteira">
+    <div class="summary-top">
+      <div><span class="summary-label">Valor total captado</span><strong id="valueCaptured" class="summary-value">R$ 0</strong></div>
+      <span id="valueCapturedSub" class="summary-sub"></span>
+    </div>
+    <div id="funnelBar" class="funnel" aria-label="Imóveis por etapa"></div>
+    <div class="kpis">
+      <button data-kpi="ALL" class="kpi-card kpi active" type="button"><strong id="kpiTotal">0</strong><span>Na carteira</span></button>
+      <button data-kpi="WAITING" class="kpi-card kpi" type="button"><strong id="kpiWaiting">0</strong><span>Aguardando</span></button>
+      <button data-kpi="NEGOTIATING" class="kpi-card kpi" type="button"><strong id="kpiNegotiating">0</strong><span>Visita e negociação</span></button>
+      <button data-kpi="CAPTURED" class="kpi-card kpi" type="button"><strong id="kpiCaptured">0</strong><span>Captados</span></button>
+    </div>
+  </section>
+
+  <section id="toolbar" class="toolbar" aria-label="Busca e filtros">
+    <div class="search-line">
+      <div class="search"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="searchInput" type="search" autocomplete="off" enterkeyhint="search" aria-label="Buscar captações" placeholder="Buscar nome ou rua" />
+        <button id="btnClearSearch" class="hidden" type="button" aria-label="Limpar busca"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <button id="btnFilters" class="filter-toggle" type="button" aria-expanded="false" aria-controls="filterPanel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-filter"/></svg><span>Filtros</span><b id="filterCount" class="count-pill hidden"></b></button>
+    </div>
+    <div id="filterPanel" class="filters">
+      <select id="filterNeighborhood" class="filter-select" aria-label="Filtrar por bairro"><option value="">Todos os bairros</option></select>
+      <select id="filterStatus" class="filter-select" aria-label="Filtrar por etapa"><option value="">Todas as etapas</option><option value="IDENTIFICADO">Identificado</option><option value="CONTATO_INICIADO">Contato feito</option><option value="VISITA_AGENDADA">Visita agendada</option><option value="NEGOCIACAO">Negociação</option><option value="CAPTADO">Captado</option><option value="DESCARTADO">Descartado</option></select>
+      <select id="filterFollow" class="filter-select" aria-label="Filtrar por retorno"><option value="">Todos os retornos</option><option value="OVERDUE">Retornos atrasados</option><option value="TODAY">Retornar hoje</option><option value="WEEK">Próximos 7 dias</option><option value="NONE">Sem data de retorno</option></select>
+      <select id="sortBy" class="filter-select" aria-label="Ordenar"><option value="">Mais recentes</option><option value="follow">Retorno mais próximo</option><option value="priceDesc">Maior valor</option><option value="priceAsc">Menor valor</option><option value="bairro">Bairro de A a Z</option></select>
+    </div>
+    <div class="chips">
+      <button data-type="" class="type-chip active" type="button">Todos os tipos</button><button data-type="Casa" class="type-chip" type="button">Casa</button><button data-type="Apartamento" class="type-chip" type="button">Apartamento</button><button data-type="Terreno / Lote" class="type-chip" type="button">Terreno / Lote</button><button data-type="Área" class="type-chip" type="button">Área</button><button data-type="Comercial / Salão" class="type-chip" type="button">Comercial / Salão</button>
+    </div>
+  </section>
+
+  <div id="resultsBar" class="results">
+    <span id="resultsCount" role="status"></span>
+    <div class="results-actions">
+      <button id="btnFillNeighborhoods" class="pill-btn info hidden" type="button"></button>
+      <button id="btnOverdue" class="pill-btn bad hidden" type="button"></button>
+      <button id="btnResetFilters" class="pill-btn plain hidden" type="button">Limpar filtros</button>
+    </div>
+  </div>
+
+  <section id="cardsContainer" class="cards"></section>
+  <section id="kanbanContainer" class="hidden"><div id="stageTabs" class="stage-tabs"></div><div id="kanbanBoard" class="board"></div></section>
+  <section id="todayContainer" class="today-view hidden"></section>
+  <div id="emptyState" class="empty hidden">
+    <h3 id="emptyTitle">Nenhuma captação aqui</h3>
+    <p id="emptyText">Cadastre um imóvel que você viu na rua ou limpe os filtros.</p>
+    <button id="btnEmptyAdd" class="btn-save" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg><span>Cadastrar captação</span></button>
+  </div>
+</main>
+
+<div id="formModal" class="modal-backdrop hidden">
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="formModalTitle" tabindex="-1">
+    <div class="modal-header"><div><h2 id="formModalTitle">Nova captação</h2><p>Só o telefone é obrigatório</p></div><button id="btnCloseFormModal" class="modal-close" type="button" aria-label="Fechar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <form id="leadForm" class="modal-body" novalidate>
+      <input type="hidden" id="leadId" />
+      <div><span class="form-label" id="propTypeLabel">Tipo de imóvel</span>
+        <div class="prop-type-grid" id="propertyTypeGroup" role="group" aria-labelledby="propTypeLabel"><button type="button" data-val="Casa" class="prop-type-btn selected"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg><span>Casa</span></button><button type="button" data-val="Apartamento" class="prop-type-btn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-apt"/></svg><span>Aparta&shy;mento</span></button><button type="button" data-val="Terreno / Lote" class="prop-type-btn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lot"/></svg><span>Terreno</span></button><button type="button" data-val="Área" class="prop-type-btn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-area"/></svg><span>Área</span></button><button type="button" data-val="Comercial / Salão" class="prop-type-btn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shop"/></svg><span>Comercial</span></button></div>
+        <input type="hidden" id="fieldPropertyType" value="Casa" />
+      </div>
+
+      <div class="group">
+        <h3 class="group-title">Proprietário</h3>
+        <div class="grid-2 stack">
+          <div><label for="fieldPhone" class="form-label">Telefone ou WhatsApp *</label><input id="fieldPhone" class="form-input" type="tel" inputmode="tel" autocomplete="off" placeholder="(19) 99999-9999" /><div id="phoneHint" class="field-hint warn" role="status"></div></div>
+          <div class=""><label for="fieldOwnerName" class="form-label">Nome</label><input id="fieldOwnerName" class="form-input" type="text" maxlength="100" autocomplete="off" autocapitalize="words" placeholder="Ex: Sr. Carlos" /></div>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3 class="group-title">Onde fica <button type="button" id="btnUseLocation" class="btn-chip-small"><svg class="ico sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>Estou em frente</button></h3>
+        <div><label for="fieldAddress" class="form-label">Endereço ou ponto de referência</label>
+          <input id="fieldAddress" class="form-input" type="text" maxlength="200" autocomplete="off" autocapitalize="words" placeholder="Ex: Rua Dr. Trajano, 450" />
+          <div id="locationHint" class="field-hint" role="status"></div></div>
+        <div><label for="fieldNeighborhood" class="form-label">Bairro</label>
+          <div class="bairro-row"><input id="fieldNeighborhood" class="form-input" list="neighborhoodSuggestions" type="text" maxlength="80" autocomplete="off" placeholder="Preenche sozinho pelo endereço" /><button type="button" id="btnFindNeighborhood" class="btn-chip-small">Buscar</button></div>
+          <datalist id="neighborhoodSuggestions"></datalist>
+          <div id="neighborhoodHint" class="field-hint" role="status"></div>
+          <div id="neighborhoodChoices" class="follow-actions" style="margin-top:6px"></div></div>
+      </div>
+
+      <div class="group">
+        <h3 class="group-title">Negócio</h3>
+        <div class="grid-2">
+          <div class=""><label for="fieldPrice" class="form-label">Valor pedido (R$)</label><input id="fieldPrice" class="form-input" type="text" inputmode="numeric" autocomplete="off" placeholder="450.000" /></div>
+          <div><label for="fieldPurpose" class="form-label">Finalidade</label><select id="fieldPurpose" class="form-select"><option value="Venda">Venda</option><option value="Locação">Locação</option><option value="Ambos">Venda e locação</option></select></div>
+          <div><label for="fieldSource" class="form-label">Origem</label><select id="fieldSource" class="form-select"><option value="Placa na rua">Placa na rua</option><option value="OLX / Portal">OLX / Portal</option><option value="Indicação">Indicação</option><option value="Porteiro / Vizinho">Porteiro / Vizinho</option><option value="Outro">Outro</option></select></div>
+          <div><label for="fieldStatus" class="form-label">Etapa</label><select id="fieldStatus" class="form-select"><option value="IDENTIFICADO">Identificado</option><option value="CONTATO_INICIADO">Contato feito</option><option value="VISITA_AGENDADA">Visita agendada</option><option value="NEGOCIACAO">Negociação</option><option value="CAPTADO">Captado</option><option value="DESCARTADO">Descartado</option></select></div>
+        </div>
+        <div id="visitBox" class="box hidden">
+          <div class="grid-2"><div class=""><label for="fieldVisitDate" class="form-label">Data da visita *</label><input id="fieldVisitDate" class="form-input" type="date" /></div><div class=""><label for="fieldVisitTime" class="form-label">Horário</label><input id="fieldVisitTime" class="form-input" type="time" /></div></div>
+          <div class="field-hint">Vai para a Google Agenda em azul, com lembrete 1 dia e 1 hora antes.</div>
+        </div>
+        <div class="grid-2"><div class=""><label for="fieldFollowUp" class="form-label">Retornar em</label><input id="fieldFollowUp" class="form-input" type="date" /></div><div class=""><label for="fieldFollowUpTime" class="form-label">Horário do retorno</label><input id="fieldFollowUpTime" class="form-input" type="time" /></div></div>
+      </div>
+
+      <div id="condoBox" class="box hidden">
+        <div id="condoCheckRow" class="checks-row hidden"><label class="check-pill"><input id="fieldInCondo" type="checkbox" /><span>Casa em condomínio</span></label></div>
+        <div id="aptFields" class="grid-3 hidden"><div class=""><label for="fieldAptBlock" class="form-label">Bloco</label><input id="fieldAptBlock" class="form-input" type="text" maxlength="20" autocomplete="off" /></div><div class=""><label for="fieldAptFloor" class="form-label">Andar</label><input id="fieldAptFloor" class="form-input" type="text" maxlength="10" autocomplete="off" /></div><div class=""><label for="fieldAptUnit" class="form-label">Apto</label><input id="fieldAptUnit" class="form-input" type="text" maxlength="20" autocomplete="off" /></div></div>
+        <div id="condoFields" class="grid-2 stack hidden"><div class=""><label for="fieldCondoName" class="form-label">Nome do condomínio</label><input id="fieldCondoName" class="form-input" type="text" maxlength="100" autocomplete="off" /></div><div class=""><label for="fieldCondoFee" class="form-label">Valor do condomínio (R$)</label><input id="fieldCondoFee" class="form-input" type="text" inputmode="numeric" placeholder="450" /></div></div>
+      </div>
+
+      <details id="moreDetails" class="more"><summary>Metragem, cômodos e IPTU <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></summary><div>
+        <div class="grid-specs"><div class=""><label for="fieldArea" class="form-label">Terreno (m²)</label><input id="fieldArea" class="form-input" type="number" min="0" inputmode="numeric" /></div><div class=""><label for="fieldBuiltArea" class="form-label">Construída (m²)</label><input id="fieldBuiltArea" class="form-input" type="number" min="0" inputmode="numeric" /></div><div class=""><label for="fieldBedrooms" class="form-label">Quartos</label><input id="fieldBedrooms" class="form-input" type="number" min="0" inputmode="numeric" /></div><div class=""><label for="fieldSuites" class="form-label">Suítes</label><input id="fieldSuites" class="form-input" type="number" min="0" inputmode="numeric" /></div><div class=""><label for="fieldBathrooms" class="form-label">Banheiros</label><input id="fieldBathrooms" class="form-input" type="number" min="0" inputmode="numeric" /></div><div class=""><label for="fieldParking" class="form-label">Vagas</label><input id="fieldParking" class="form-input" type="number" min="0" inputmode="numeric" /></div></div>
+        <div class="grid-2"><div class=""><label for="fieldIptu" class="form-label">IPTU (R$)</label><input id="fieldIptu" class="form-input" type="text" inputmode="numeric" placeholder="1.200" /></div><div class=""><label for="fieldRegistration" class="form-label">Inscrição municipal</label><input id="fieldRegistration" class="form-input" type="text" maxlength="40" autocomplete="off" /></div></div>
+      </div></details>
+
+      <div><label for="fieldNotes" class="form-label">Observações</label><textarea id="fieldNotes" class="form-textarea" rows="3" maxlength="2000" placeholder="Ex: ligar após as 18h, aceita permuta, precisa de reforma"></textarea></div>
+      <div class="checks-row">
+        <label class="check-pill"><input id="fieldAuthorized" type="checkbox" /><span>Autorização / LGPD OK</span></label>
+        <label class="check-pill"><input id="fieldHasPhotos" type="checkbox" /><span>Fotos tiradas</span></label>
+      </div>
+      <div class="modal-footer"><button type="button" id="btnCancelForm" class="btn-secondary">Cancelar</button><button type="submit" class="btn-save">Salvar captação</button></div>
+    </form>
+  </div>
+</div>
+
+<div id="detailModal" class="modal-backdrop hidden">
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="detailNeighborhood" tabindex="-1">
+    <div class="modal-header"><div style="min-width:0"><h2 id="detailNeighborhood">Bairro</h2><p id="detailTypeBadge">Casa</p></div><button id="btnCloseDetailModal" class="modal-close" type="button" aria-label="Fechar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="modal-body">
+      <div>
+        <div id="detailOwner" class="detail-owner"></div>
+        <div id="detailAddress" class="detail-address"></div>
+        <div class="detail-phone"><span id="detailPhoneText"></span><button id="btnCopyPhone" class="copy-btn" type="button" aria-label="Copiar telefone"><svg class="ico sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-copy"/></svg></button><span id="detailSource" class="badge neutral"></span></div>
+      </div>
+      <div class="detail-actions">
+        <a id="detailWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-wa"><svg class="ico fill" viewBox="0 0 24 24" aria-hidden="true"><path id="waPathDetail" d=""/></svg><span>WhatsApp</span></a>
+        <a id="detailCallBtn" class="btn-secondary"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg><span>Ligar</span></a>
+        <div id="detailRoute" class="hidden" style="display:flex"><a id="btnRouteWaze" class="btn-secondary" style="flex:1" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-route"/></svg><span>Obter rota</span></a></div>
+        <button id="btnEditFromDetail" class="btn-secondary" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-edit"/></svg><span>Editar</span></button>
+      </div>
+      <div><span class="form-label">Etapa do funil (toque para mudar)</span><div id="detailStages" class="stages"></div></div>
+      <div class="detail-metrics">
+        <div class="metric-box"><span>Valor pedido</span><div id="detailPrice"></div></div>
+        <div class="metric-box"><span>Metragem</span><div id="detailArea"></div></div>
+        <div class="metric-box"><span>Composição</span><div id="detailSpecs"></div></div>
+        <div class="metric-box"><span>Finalidade</span><div id="detailPurpose"></div></div>
+        <div class="metric-box"><span>Retornar em</span><div id="detailFollow"></div></div>
+      </div>
+      <div id="detailExtra" class="detail-metrics hidden"></div>
+      <div><span class="form-label">Agendar retorno</span>
+        <div class="follow-actions"><button type="button" class="btn-chip-small follow-btn" data-days="1">Amanhã</button><button type="button" class="btn-chip-small follow-btn" data-days="7">7 dias</button><button type="button" class="btn-chip-small follow-btn" data-days="30">30 dias</button><button type="button" class="btn-chip-small follow-btn" data-days="60">60 dias</button><button type="button" class="btn-chip-small follow-btn" data-days="">Limpar</button><input id="followCustom" class="form-input" type="date" aria-label="Escolher outra data de retorno" style="width:auto;min-height:38px" /></div>
+      </div>
+      <div class="notes-highlight"><span class="form-label" style="margin:0">Observações</span><p id="detailNotes"></p><div id="detailBadges" class="badges"></div></div>
+      <div>
+        <label for="newLogInput" class="form-label">Histórico de contatos</label>
+        <div style="display:flex;gap:8px;margin-bottom:14px"><input id="newLogInput" class="form-input" type="text" maxlength="500" autocomplete="off" enterkeyhint="done" placeholder="O que aconteceu?" /><button id="btnAddLog" type="button" class="btn-save">Anotar</button></div>
+        <ul id="detailLogsList" class="log-list timeline"></ul>
+      </div>
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line);padding-top:8px">
+        <button id="btnDeleteLead" class="btn-link-danger" type="button"><svg class="ico sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-trash"/></svg><span>Excluir</span></button>
+        <button id="btnDiscard" class="btn-chip-small" type="button">Descartar imóvel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="backupModal" class="modal-backdrop hidden">
+  <div class="modal-panel" style="max-width:460px" role="dialog" aria-modal="true" aria-labelledby="backupTitle" tabindex="-1">
+    <div class="modal-header"><h3 id="backupTitle">Backup</h3><button id="btnCloseBackupModal" class="modal-close" type="button" aria-label="Fechar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="modal-body">
+      <p class="field-hint">O arquivo de backup tem nome e telefone de proprietários (dados protegidos pela LGPD): guarde em local seguro.</p>
+      <div><button id="btnExportJSON" class="btn-save" type="button" style="width:100%">Baixar backup</button><p id="backupLastInfo" class="field-hint" style="margin-top:8px"></p></div>
+      <div><label for="importJsonInput" class="form-label">Restaurar um arquivo de backup</label><input id="importJsonInput" class="form-input" type="file" accept=".json,application/json" /><p class="field-hint" style="margin-top:6px">Você escolhe entre substituir tudo ou juntar com o que já existe.</p></div>
+      <div><span class="form-label">Cópias automáticas na nuvem</span><div id="cloudBackupBox" class="field-hint">Entre em “Sincronizar” para ativar as cópias na nuvem.</div></div>
+    </div>
+  </div>
+</div>
+
+<div id="confirmModal" class="modal-backdrop hidden" style="align-items:center;padding:16px;z-index:60">
+  <div class="modal-panel" style="max-width:400px;border-radius:20px;padding:22px" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMessage" tabindex="-1">
+    <h3 id="confirmTitle" style="font-size:1.1rem"></h3>
+    <p id="confirmMessage" style="color:var(--ink-2);margin-top:8px;overflow-wrap:anywhere"></p>
+    <div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:20px">
+      <button id="btnConfirmCancel" class="btn-secondary" type="button">Cancelar</button>
+      <button id="btnConfirmAlt" class="btn-secondary hidden" type="button">Alternativa</button>
+      <button id="btnConfirmOk" class="btn-danger" type="button">Confirmar</button>
+    </div>
+  </div>
+</div>
+<div id="toast" class="toast-box hidden" role="status" aria-live="polite"></div>
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------- Constantes ---------- */
+      const STORAGE_KEY = 'captacao_imobiliaria_leads_v1';
+      const THEME_KEY = 'captacao_imobiliaria_theme_v1';
+      const BACKUP_KEY = 'captacao_imobiliaria_ultimo_backup_v1';
+      const FIRSTUSE_KEY = 'captacao_imobiliaria_primeiro_uso_v1';
+      const SNOOZE_KEY = 'captacao_imobiliaria_lembrete_backup_v1';
+      const CORRUPT_KEY = 'captacao_imobiliaria_leads_copia_ilegivel';
+      const BEFORE_RESTORE_KEY = 'captacao_imobiliaria_antes_da_restauracao';
+      const BACKUP_REMINDER_DAYS = 7;
+
+      const STATUS_CONFIG = {
+        IDENTIFICADO: { label: '1. Identificado', short: 'Identificado', group: 'WAITING' },
+        CONTATO_INICIADO: { label: '2. Contato Iniciado', short: 'Contato feito', group: 'WAITING' },
+        VISITA_AGENDADA: { label: '3. Visita Agendada', short: 'Visita agendada', group: 'NEGOTIATING' },
+        NEGOCIACAO: { label: '4. Autorização / Negociação', short: 'Negociação', group: 'NEGOTIATING' },
+        CAPTADO: { label: '5. Captado (Autorizado)', short: 'Captado', group: 'CAPTURED' },
+        DESCARTADO: { label: '6. Descartado', short: 'Descartado', group: 'DISCARDED' }
+      };
+      const CLOSED_STATUSES = new Set(['CAPTADO', 'DESCARTADO']);
+      const PROPERTY_TYPES = ['Casa', 'Apartamento', 'Terreno / Lote', 'Área', 'Comercial / Salão'];
+      const PURPOSES = ['Venda', 'Locação', 'Ambos'];
+      const ISO_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+      const DEFAULT_NEIGHBORHOODS = [
+        'São Lourenço', 'Abílio Pedro', 'Parque Hipólito', 'Olga Veroni', 'Centro',
+        'Vila Cristovam', 'Jardim Piratininga', 'Boa Vista', 'Parque Novo Mundo', 'Jardim Nova Itália'
+      ];
+
+      const WA_PATH = 'M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z';
+
+      /* ---------- Estado ---------- */
+      let leads = [];
+      let currentView = 'CARDS';
+      let sortBy = '';
+      let formSession = 0;
+      let histArmed = false;
+      let ignorePop = false;
+      let filterKpi = 'ALL';
+      let filterSearch = '';
+      let filterNeighborhood = '';
+      let filterStatus = '';
+      let filterType = '';
+      let filterFollow = '';
+      let activeDetailId = null;
+      let confirmCallbacks = { ok: null, alt: null };
+      let formDirty = false;
+      let startupNotice = '';
+      const lastFocus = new Map();
+
+      const $ = (id) => document.getElementById(id);
+
+      /* ---------- Acesso seguro ao armazenamento ---------- */
+      const store = {
+        get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } },
+        set(key, value) { try { localStorage.setItem(key, value); return true; } catch (e) { return false; } }
+      };
+
+      /* ---------- Utilitários ---------- */
+      const pad = (n) => String(n).padStart(2, '0');
+
+      function todayISO(d = new Date()) {
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      }
+
+      function addDaysISO(n) {
+        const d = new Date();
+        d.setHours(12, 0, 0, 0);
+        d.setDate(d.getDate() + n);
+        return todayISO(d);
+      }
+
+      function daysFromToday(iso) {
+        const [y, m, d] = iso.split('-').map(Number);
+        const target = new Date(y, m - 1, d);
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        return Math.round((target - today) / 86400000);
+      }
+
+      function formatBR(iso, short) {
+        if (!ISO_RE.test(iso || '')) return '';
+        const [y, m, d] = iso.split('-');
+        return short ? `${d}/${m}` : `${d}/${m}/${y}`;
+      }
+
+      function formatStamp(date) {
+        return `${pad(date.getDate())}/${pad(date.getMonth() + 1)}/${date.getFullYear()} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+      }
+
+      function getNowFormatted() { return formatStamp(new Date()); }
+
+      function daysAgoStamp(n, hhmm) {
+        const d = new Date();
+        d.setDate(d.getDate() - n);
+        return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${hhmm}`;
+      }
+
+      function norm(s) {
+        return String(s == null ? '' : s)
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[̀-ͯ]/g, '')
+          .trim();
+      }
+
+      const digitsOnly = (s) => String(s == null ? '' : s).replace(/\D/g, '');
+
+      function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function uid() {
+        return 'lead-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+      }
+
+      const isStatus = (k) => Object.prototype.hasOwnProperty.call(STATUS_CONFIG, k);
+
+      function formatPhoneMask(val) {
+        const digits = val.replace(/\D/g, '').slice(0, 11);
+        if (digits.length <= 2) return digits;
+        if (digits.length <= 6) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+        if (digits.length <= 10) return `(${digits.slice(0, 2)}) ${digits.slice(2, 6)}-${digits.slice(6)}`;
+        return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
+      }
+
+      function formatCurrencyInput(val) {
+        const digits = val.replace(/\D/g, '').slice(0, 12);
+        if (!digits) return '';
+        return Number(digits).toLocaleString('pt-BR');
+      }
+
+      /* Converte "450.000" em 450000 (0 se vazio) */
+      function parseMoney(val) {
+        return Number(String(val || '').replace(/\D/g, '')) || 0;
+      }
+
+      function formatMoneyBR(n) {
+        return n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+      }
+
+      /* Retorna a URL do WhatsApp ou null se o telefone for inválido */
+      function buildWhatsAppUrl(lead) {
+        const digits = digitsOnly(lead.phone);
+        if (digits.length < 10) return null;
+        // Telefones nacionais têm 10 ou 11 dígitos (DDD + número). Só prefixa 55 quando ainda não há código do país.
+        const fullNumber = digits.length <= 11 ? '55' + digits : digits;
+        const ownerPart = lead.ownerName && !lead.ownerName.toLowerCase().includes('placa')
+          ? ` ${lead.ownerName.split(' ')[0]}`
+          : '';
+        const typeLower = (lead.propertyType || 'imóvel').toLowerCase();
+        const place = lead.neighborhood && lead.neighborhood !== 'Sem bairro' ? ` no bairro ${lead.neighborhood}` : '';
+        const message = `Olá${ownerPart}, tudo bem? Vi seu anúncio/placa de ${typeLower}${place} e gostaria de conversar sobre a disponibilidade para trabalharmos a divulgação. Podemos falar rapidamente?`;
+        return `https://wa.me/${fullNumber}?text=${encodeURIComponent(message)}`;
+      }
+
+      function waButtonHtml(lead, cls, size, label) {
+        const icon = `<svg width="${size}" height="${size}" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="${WA_PATH}"/></svg>`;
+        const url = lead.isSeed ? null : buildWhatsAppUrl(lead);
+        if (!url) {
+          const why = lead.isSeed ? 'Exemplo: WhatsApp desativado' : 'Telefone inválido';
+          return `<span class="${cls} disabled" aria-disabled="true" title="${why}">${icon}<span>${label}</span></span>`;
+        }
+        return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="${cls}" title="Chamar no WhatsApp">${icon}<span>${label}</span></a>`;
+      }
+
+      function telUrl(lead) {
+        const digits = digitsOnly(lead.phone);
+        if (lead.isSeed || digits.length < 10) return null;
+        return 'tel:+' + (digits.length <= 11 ? '55' + digits : digits);
+      }
+
+      const icon = (name, cls) => `<svg class="ico ${cls || ''}" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+      const TYPE_ICONS = { 'Casa': 'home', 'Apartamento': 'apt', 'Terreno / Lote': 'lot', 'Área': 'area', 'Comercial / Salão': 'shop' };
+      const kindPhrase = (l) => `${l.propertyType} ${l.purpose === 'Venda' ? 'à venda' : l.purpose === 'Locação' ? 'para locação' : 'para venda ou locação'}`;
+
+      function callButtonHtml(lead) {
+        const url = telUrl(lead);
+        return url
+          ? `<a class="icon-btn" href="${url}" title="Ligar" aria-label="Ligar para ${escapeHtml(lead.ownerName || 'o proprietário')}">${icon('phone')}</a>`
+          : `<span class="icon-btn disabled" aria-hidden="true">${icon('phone')}</span>`;
+      }
+
+      /* ---------- Retornos (follow-up) ---------- */
+      function dueDays(lead) {
+        if (!lead.followUp || CLOSED_STATUSES.has(lead.status)) return null;
+        return daysFromToday(lead.followUp);
+      }
+
+      function visitBadge(lead) {
+        if (lead.status !== 'VISITA_AGENDADA' || !lead.visitDate) return '';
+        const when = `${formatBR(lead.visitDate, true)}${lead.visitTime ? ' ' + lead.visitTime : ''}`;
+        return `<span class="badge-due today">Visita ${when}</span>`;
+      }
+
+      function followBadge(lead) {
+        const visit = visitBadge(lead);
+        const d = dueDays(lead);
+        if (d === null) return visit;
+        if (d < 0) return visit + `<span class="badge-due overdue">Retorno atrasado ${-d}d</span>`;
+        if (d === 0) return visit + '<span class="badge-due today">Retornar hoje</span>';
+        return visit + `<span class="badge-due">Retorno ${formatBR(lead.followUp, true)}${lead.followUpTime ? ' ' + lead.followUpTime : ''}</span>`;
+      }
+
+      /* ---------- Higienização dos dados ---------- */
+      function str(v, max) {
+        return (v === null || v === undefined ? '' : String(v)).slice(0, max).trim();
+      }
+
+      function sanitizeLead(raw, usedIds, opts) {
+        if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+        const keepSeed = Boolean(opts && opts.keepSeed);
+        let id = str(raw.id, 60);
+        if (!/^[A-Za-z0-9_-]+$/.test(id) || usedIds.has(id)) id = uid();
+        usedIds.add(id);
+        const logs = Array.isArray(raw.logs)
+          ? raw.logs
+              .filter(l => l && typeof l === 'object')
+              .slice(0, 500)
+              .map(l => ({ date: str(l.date, 40), text: str(l.text, 500) }))
+          : [];
+        const created = Number.isFinite(raw.createdAt) ? raw.createdAt : Date.now();
+        return {
+          id,
+          isSeed: keepSeed && raw.isSeed === true,
+          propertyType: PROPERTY_TYPES.includes(raw.propertyType) ? raw.propertyType : 'Casa',
+          purpose: PURPOSES.includes(raw.purpose) ? raw.purpose : 'Venda',
+          neighborhood: str(raw.neighborhood, 80) || 'Sem bairro',
+          address: str(raw.address, 200),
+          ownerName: str(raw.ownerName, 100),
+          phone: str(raw.phone, 30),
+          source: str(raw.source, 40) || 'Outro',
+          status: isStatus(raw.status) ? raw.status : 'IDENTIFICADO',
+          price: str(raw.price, 20),
+          area: str(raw.area, 12),
+          bedrooms: str(raw.bedrooms, 4),
+          suites: str(raw.suites, 4),
+          bathrooms: str(raw.bathrooms, 4),
+          parking: str(raw.parking, 4),
+          builtArea: str(raw.builtArea, 12),
+          iptu: str(raw.iptu, 20),
+          registration: str(raw.registration, 40),
+          inCondo: raw.inCondo === true,
+          condoName: str(raw.condoName, 100),
+          condoFee: str(raw.condoFee, 20),
+          aptBlock: str(raw.aptBlock, 20),
+          aptFloor: str(raw.aptFloor, 10),
+          aptUnit: str(raw.aptUnit, 20),
+          visitDate: ISO_RE.test(raw.visitDate || '') ? raw.visitDate : '',
+          visitTime: /^\d{2}:\d{2}$/.test(raw.visitTime || '') ? raw.visitTime : '',
+          followUpTime: /^\d{2}:\d{2}$/.test(raw.followUpTime || '') ? raw.followUpTime : '',
+          calendarEventId: str(raw.calendarEventId, 200).replace(/[^A-Za-z0-9_-]/g, ''),
+          calendarKey: str(raw.calendarKey, 500),
+          followEventId: str(raw.followEventId, 200).replace(/[^A-Za-z0-9_-]/g, ''),
+          followKey: str(raw.followKey, 500),
+          authorized: raw.authorized === true,
+          hasPhotos: raw.hasPhotos === true,
+          notes: str(raw.notes, 2000),
+          followUp: ISO_RE.test(raw.followUp || '') ? raw.followUp : '',
+          logs,
+          createdAt: created,
+          updatedAt: Number.isFinite(raw.updatedAt) ? raw.updatedAt : created
+        };
+      }
+
+      /* ---------- Dados de exemplo (telefones fictícios) ---------- */
+      function buildSeedLeads() {
+        const now = Date.now();
+        const raw = [
+          {
+            id: 'seed-1', isSeed: true, propertyType: 'Casa', purpose: 'Venda', neighborhood: 'São Lourenço',
+            address: 'Rua Exemplo, 100 (próximo à praça)', ownerName: 'Sr. Roberto (Placa)', phone: '(19) 90000-0001',
+            source: 'Placa na rua', status: 'IDENTIFICADO', price: '480.000', area: '220', bedrooms: '3', suites: '1', parking: '2',
+            authorized: false, hasPhotos: false, followUp: addDaysISO(0),
+            notes: 'Exemplo: casa térrea com edícula. Placa direto com proprietário. Ligar após as 17h30.',
+            logs: [{ date: daysAgoStamp(0, '09:40'), text: 'Placa identificada passando pela rua.' }],
+            createdAt: now - 3600000 * 5
+          },
+          {
+            id: 'seed-2', isSeed: true, propertyType: 'Terreno / Lote', purpose: 'Venda', neighborhood: 'Parque Hipólito',
+            address: 'Rua Exemplo, Lote 14', ownerName: 'Dona Mariana', phone: '(19) 90000-0002',
+            source: 'Indicação', status: 'CONTATO_INICIADO', price: '215.000', area: '300', bedrooms: '', suites: '', parking: '',
+            authorized: false, hasPhotos: true, followUp: addDaysISO(-2),
+            notes: 'Exemplo: terreno plano 10x30m. Aceita proposta à vista.',
+            logs: [
+              { date: daysAgoStamp(1, '10:20'), text: 'Respondeu dizendo que tem interesse em anunciar sem exclusividade.' },
+              { date: daysAgoStamp(2, '16:15'), text: 'Enviei mensagem no WhatsApp apresentando meu trabalho.' }
+            ],
+            createdAt: now - 3600000 * 24
+          },
+          {
+            id: 'seed-3', isSeed: true, propertyType: 'Casa', purpose: 'Ambos', neighborhood: 'Abílio Pedro',
+            address: 'Rua Exemplo, 312', ownerName: 'Carlos Eduardo', phone: '(19) 90000-0003',
+            source: 'OLX / Portal', status: 'VISITA_AGENDADA', price: '340.000', area: '160', bedrooms: '2', suites: '0', parking: '2',
+            authorized: false, hasPhotos: false, followUp: addDaysISO(3),
+            notes: 'Exemplo: imóvel desocupado, chave com o vizinho. Precisa de pintura externa.',
+            logs: [{ date: daysAgoStamp(0, '11:00'), text: 'Visita agendada para quinta-feira às 14h.' }],
+            createdAt: now - 3600000 * 48
+          },
+          {
+            id: 'seed-4', isSeed: true, propertyType: 'Área', purpose: 'Venda', neighborhood: 'Olga Veroni',
+            address: 'Av. Exemplo (saída para rodovia)', ownerName: 'Família Exemplo', phone: '(19) 90000-0004',
+            source: 'Placa na rua', status: 'CAPTADO', price: '1.350.000', area: '2400', bedrooms: '', suites: '', parking: '',
+            authorized: true, hasPhotos: true, followUp: '',
+            notes: 'Exemplo: área de esquina com documentação regularizada.',
+            logs: [{ date: daysAgoStamp(3, '15:00'), text: 'Autorização de venda assinada e fotos realizadas.' }],
+            createdAt: now - 3600000 * 72
+          },
+          {
+            id: 'seed-5', isSeed: true, propertyType: 'Apartamento', purpose: 'Venda', neighborhood: 'Centro',
+            address: 'Rua Exemplo, Ed. Solar', ownerName: 'Fernanda Lima', phone: '(19) 90000-0005',
+            source: 'Porteiro / Vizinho', status: 'NEGOCIACAO', price: '395.000', area: '88', bedrooms: '3', suites: '1', parking: '1',
+            authorized: false, hasPhotos: true, followUp: addDaysISO(1),
+            notes: 'Exemplo: apartamento reformado, 4º andar com elevador.',
+            logs: [{ date: daysAgoStamp(0, '14:10'), text: 'Proprietária vai assinar a autorização digital hoje à noite.' }],
+            createdAt: now - 3600000 * 12
+          }
+        ];
+        const used = new Set();
+        return raw.map(r => sanitizeLead(r, used, { keepSeed: true }));
+      }
+
+      /* ---------- Persistência ---------- */
+      function loadLeads() {
+        const raw = store.get(STORAGE_KEY);
+        if (raw === null) {
+          leads = buildSeedLeads();
+          saveLeads();
+          return;
+        }
+        let parsed = null;
+        try { parsed = JSON.parse(raw); } catch (e) { parsed = null; }
+        if (!Array.isArray(parsed)) {
+          store.set(CORRUPT_KEY, raw);
+          leads = [];
+          startupNotice = 'Seus dados salvos estavam ilegíveis. Guardei uma cópia e a lista começou vazia.';
+          return;
+        }
+        const used = new Set();
+        let dropped = 0;
+        leads = [];
+        parsed.forEach(r => {
+          const l = sanitizeLead(r, used, { keepSeed: true });
+          if (l) leads.push(l); else dropped++;
+        });
+        if (dropped) {
+          store.set(CORRUPT_KEY, raw);
+          startupNotice = `${dropped} registro(s) inválido(s) foram ignorados (cópia original guardada).`;
+        }
+      }
+
+      /* ---------- Controle de alterações (base da sincronização) ---------- */
+      const TOMB_KEY = 'captacao_imobiliaria_excluidos_v1';
+      let tombstones = {};
+      const lastJson = new Map();
+
+      function leadSig(l) {
+        const copy = Object.assign({}, l);
+        delete copy.updatedAt;
+        return JSON.stringify(copy);
+      }
+
+      function initSyncState() {
+        try { tombstones = JSON.parse(store.get(TOMB_KEY) || '{}') || {}; } catch (e) { tombstones = {}; }
+        lastJson.clear();
+        leads.forEach(l => lastJson.set(l.id, leadSig(l)));
+      }
+
+      function stampChanges() {
+        const now = Date.now();
+        const seen = new Set();
+        let tombChanged = false;
+        leads.forEach(l => {
+          seen.add(l.id);
+          const sig = leadSig(l);
+          if (lastJson.get(l.id) !== sig) {
+            l.updatedAt = now;
+            lastJson.set(l.id, sig);
+          }
+          if (tombstones[l.id]) { delete tombstones[l.id]; tombChanged = true; }
+        });
+        Array.from(lastJson.keys()).forEach(id => {
+          if (!seen.has(id)) {
+            lastJson.delete(id);
+            tombstones[id] = now;
+            tombChanged = true;
+          }
+        });
+        if (tombChanged) store.set(TOMB_KEY, JSON.stringify(tombstones));
+      }
+
+      function saveLeads() {
+        stampChanges();
+        const ok = store.set(STORAGE_KEY, JSON.stringify(leads));
+        if (window.CaptacaoSync && window.CaptacaoSync.onLocalChange) {
+          try { window.CaptacaoSync.onLocalChange(); } catch (e) { /* ignora */ }
+        }
+        if (!ok) showToast('Aviso: não foi possível salvar neste navegador. Faça um backup agora.');
+        return ok;
+      }
+
+      /* ---------- Toast, modais e foco ---------- */
+      function showToast(msg, actionLabel, action) {
+        const toast = $('toast');
+        toast.textContent = '';
+        const text = document.createElement('span');
+        text.textContent = msg;
+        toast.appendChild(text);
+        if (actionLabel) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.textContent = actionLabel;
+          b.addEventListener('click', () => { toast.classList.add('hidden'); action(); });
+          toast.appendChild(b);
+        }
+        toast.classList.remove('hidden');
+        clearTimeout(toast._timer);
+        toast._timer = setTimeout(() => toast.classList.add('hidden'), actionLabel ? 6500 : 3600);
+      }
+
+      const openModals = () => Array.from(document.querySelectorAll('.modal-backdrop:not(.hidden)'));
+      // A confirmação fica sempre por cima das outras janelas
+      const topModal = () => { const o = openModals(); return o.find(m => m.id === 'confirmModal') || o[o.length - 1]; };
+
+      // Faz o botão "voltar" do celular fechar a janela aberta, em vez de sair do app
+      function armBack() {
+        if (histArmed) return;
+        try { history.pushState({ modal: 1 }, ''); histArmed = true; } catch (e) { /* ignora */ }
+      }
+
+      function openModal(id) {
+        const el = $(id);
+        lastFocus.set(id, document.activeElement);
+        el.classList.remove('hidden');
+        document.body.classList.add('modal-open');
+        armBack();
+        const body = el.querySelector('.modal-body');
+        if (body) body.scrollTop = 0;
+        const panel = el.querySelector('.modal-panel');
+        if (panel) setTimeout(() => panel.focus({ preventScroll: true }), 0);
+      }
+
+      function closeModal(id) {
+        const el = $(id);
+        el.classList.add('hidden');
+        if (id === 'formModal') formSession++;
+        if (!openModals().length) document.body.classList.remove('modal-open');
+        const prev = lastFocus.get(id);
+        if (prev && typeof prev.focus === 'function' && document.contains(prev)) prev.focus({ preventScroll: true });
+        setTimeout(() => {
+          if (histArmed && !openModals().length) { histArmed = false; ignorePop = true; history.back(); }
+        }, 0);
+      }
+
+      function closeTopModal() {
+        const top = topModal();
+        if (!top) return;
+        if (top.id === 'formModal') requestCloseForm();
+        else if (top.id === 'confirmModal') $('btnConfirmCancel').click();
+        else closeModal(top.id);
+      }
+
+      window.addEventListener('popstate', () => {
+        if (ignorePop) { ignorePop = false; return; }
+        histArmed = false;
+        closeTopModal();
+        setTimeout(() => { if (openModals().length) armBack(); }, 0);
+      });
+
+      function openConfirm(title, message, onOk, opts) {
+        const o = opts || {};
+        $('confirmTitle').textContent = title;
+        $('confirmMessage').textContent = message;
+        const okBtn = $('btnConfirmOk');
+        okBtn.textContent = o.okLabel || 'Confirmar';
+        okBtn.className = o.danger === false ? 'btn-save' : 'btn-danger';
+        const altBtn = $('btnConfirmAlt');
+        if (o.altLabel) {
+          altBtn.textContent = o.altLabel;
+          altBtn.classList.remove('hidden');
+        } else {
+          altBtn.classList.add('hidden');
+        }
+        confirmCallbacks = { ok: onOk, alt: o.onAlt || null };
+        openModal('confirmModal');
+      }
+
+      function requestCloseForm() {
+        if (!formDirty) { closeModal('formModal'); return; }
+        openConfirm('Descartar alterações?', 'Você tem dados não salvos neste cadastro.', () => {
+          formDirty = false;
+          closeModal('formModal');
+        }, { okLabel: 'Descartar' });
+      }
+
+      /* ---------- Tema ---------- */
+      function applyTheme(isDark) {
+        document.documentElement.classList.toggle('dark', isDark);
+        $('iconSun').classList.toggle('hidden', !isDark);
+        $('iconMoon').classList.toggle('hidden', isDark);
+        $('themeLabel').textContent = isDark ? 'Modo claro' : 'Modo escuro';
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.content = isDark ? '#212120' : '#ffffff';
+      }
+
+      function initTheme() {
+        const saved = store.get(THEME_KEY);
+        const system = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        applyTheme(saved ? saved === 'dark' : system);
+      }
+
+      $('btnToggleTheme').addEventListener('click', () => {
+        const isDark = !document.documentElement.classList.contains('dark');
+        applyTheme(isDark);
+        store.set(THEME_KEY, isDark ? 'dark' : 'light');
+      });
+
+      /* ---------- Bairros ---------- */
+      function knownNeighborhoods() {
+        return Array.from(new Set([...leads.map(l => l.neighborhood), ...DEFAULT_NEIGHBORHOODS].filter(Boolean)));
+      }
+
+      function canonicalNeighborhood(name) {
+        const clean = String(name || '').trim().replace(/\s+/g, ' ');
+        if (!clean) return '';
+        const n = norm(clean);
+        return knownNeighborhoods().find(b => norm(b) === n) || clean;
+      }
+
+      function updateNeighborhoodOptions() {
+        const uniqueNeighborhoods = Array.from(
+          new Set(leads.map(l => (l.neighborhood || '').trim()).filter(Boolean))
+        ).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+
+        const filterSelect = $('filterNeighborhood');
+        const currentVal = filterNeighborhood;
+        filterSelect.innerHTML = '<option value="">Todos os bairros</option>';
+        uniqueNeighborhoods.forEach(b => {
+          const opt = document.createElement('option');
+          opt.value = b;
+          opt.textContent = b;
+          filterSelect.appendChild(opt);
+        });
+        filterSelect.value = uniqueNeighborhoods.includes(currentVal) ? currentVal : '';
+        filterNeighborhood = filterSelect.value; // mantém o estado igual ao que o select mostra
+
+        const datalist = $('neighborhoodSuggestions');
+        const allSuggestions = Array.from(new Set([...uniqueNeighborhoods, ...DEFAULT_NEIGHBORHOODS]))
+          .sort((a, b) => a.localeCompare(b, 'pt-BR'));
+        datalist.innerHTML = '';
+        allSuggestions.forEach(b => {
+          const opt = document.createElement('option');
+          opt.value = b;
+          datalist.appendChild(opt);
+        });
+      }
+
+      /* ---------- Filtros ---------- */
+      function matchesSearch(lead, q) {
+        const qn = norm(q);
+        const qd = digitsOnly(q);
+        const hay = norm([lead.ownerName, lead.phone, lead.neighborhood, lead.address, lead.notes, lead.propertyType, lead.source, lead.condoName, lead.registration].join(' '));
+        if (hay.includes(qn)) return true;
+        return qd.length >= 3 && digitsOnly(lead.phone).includes(qd);
+      }
+
+      function getFilteredLeads() {
+        const result = leads.filter(lead => {
+          const stGroup = STATUS_CONFIG[lead.status].group;
+          if (filterKpi === 'WAITING' && stGroup !== 'WAITING') return false;
+          if (filterKpi === 'NEGOTIATING' && stGroup !== 'NEGOTIATING') return false;
+          if (filterKpi === 'CAPTURED' && stGroup !== 'CAPTURED') return false;
+          if (filterNeighborhood && lead.neighborhood !== filterNeighborhood) return false;
+          // Descartados ficam fora da lista principal; aparecem só com o filtro de Status = Descartado
+          if (!filterStatus && lead.status === 'DESCARTADO') return false;
+          if (filterStatus && lead.status !== filterStatus) return false;
+          if (filterType && lead.propertyType !== filterType) return false;
+
+          if (filterFollow) {
+            const d = dueDays(lead);
+            if (filterFollow === 'OVERDUE' && !(d !== null && d < 0)) return false;
+            if (filterFollow === 'TODAY' && d !== 0) return false;
+            if (filterFollow === 'WEEK' && !(d !== null && d >= 0 && d <= 7)) return false;
+            if (filterFollow === 'NONE' && (lead.followUp || CLOSED_STATUSES.has(lead.status))) return false;
+          }
+
+          if (filterSearch && !matchesSearch(lead, filterSearch)) return false;
+          return true;
+        });
+
+        const byDate = (a, b) => (a.followUp || '9999').localeCompare(b.followUp || '9999');
+        const price = (l, empty) => parseMoney(l.price) || empty;
+        if (sortBy === 'follow') result.sort(byDate);
+        else if (sortBy === 'priceDesc') result.sort((a, b) => price(b, 0) - price(a, 0));
+        else if (sortBy === 'priceAsc') result.sort((a, b) => price(a, 1e15) - price(b, 1e15));
+        else if (sortBy === 'bairro') result.sort((a, b) => leadTitle(a).localeCompare(leadTitle(b), 'pt-BR'));
+        else if (['OVERDUE', 'TODAY', 'WEEK'].includes(filterFollow)) result.sort(byDate);
+        return result;
+      }
+
+      /* ---------- Banner de backup ---------- */
+      function lastBackupTs() { return Number(store.get(BACKUP_KEY)) || 0; }
+
+      function backupDaysSince() {
+        const ref = lastBackupTs() || Number(store.get(FIRSTUSE_KEY)) || Date.now();
+        return Math.floor((Date.now() - ref) / 86400000);
+      }
+
+      function updateBackupBanner() {
+        const banner = $('backupBanner');
+        const hasReal = leads.some(l => !l.isSeed);
+        const snoozed = Date.now() < (Number(store.get(SNOOZE_KEY)) || 0);
+        const days = backupDaysSince();
+        const show = hasReal && !snoozed && days >= BACKUP_REMINDER_DAYS;
+        banner.classList.toggle('hidden', !show);
+        if (show) {
+          $('backupBannerText').textContent = lastBackupTs()
+            ? `Seu último backup foi há ${days} dias. Baixe uma cópia para não perder suas captações.`
+            : 'Você ainda não fez nenhum backup das suas captações. Baixe uma cópia para não perdê-las.';
+        }
+      }
+
+      /* ---------- Renderização ---------- */
+      const STAGES = Object.keys(STATUS_CONFIG).filter(k => k !== 'DESCARTADO');
+      const stageColor = (k) => `var(--st-${k})`;
+
+      /* Tudo o que pede ação: retornos e visitas até 7 dias à frente */
+      function buildTasks() {
+        const tasks = [];
+        leads.forEach(lead => {
+          if (CLOSED_STATUSES.has(lead.status)) return;
+          if (lead.status === 'VISITA_AGENDADA' && lead.visitDate) {
+            const d = daysFromToday(lead.visitDate);
+            if (d <= 7) tasks.push({ lead, kind: 'visit', d, date: lead.visitDate, time: lead.visitTime });
+          }
+          if (lead.followUp) {
+            const d = daysFromToday(lead.followUp);
+            if (d <= 7) tasks.push({ lead, kind: 'follow', d, date: lead.followUp, time: lead.followUpTime });
+          }
+        });
+        return tasks.sort((a, b) => (a.date + (a.time || '99')).localeCompare(b.date + (b.time || '99')));
+      }
+
+      function taskText(t) {
+        const at = t.time ? ` às ${t.time}` : '';
+        if (t.kind === 'visit') {
+          if (t.d < 0) return `A visita era ${formatBR(t.date, true)}: atualize a etapa`;
+          return t.d === 0 ? `Visita hoje${at}` : `Visita ${formatBR(t.date, true)}${at}`;
+        }
+        if (t.d < 0) return `Retorno atrasado há ${-t.d} ${t.d === -1 ? 'dia' : 'dias'}`;
+        return t.d === 0 ? `Retornar hoje${at}` : `Retornar em ${formatBR(t.date, true)}${at}`;
+      }
+
+      function renderToday(tasks) {
+        const box = $('todayContainer');
+        const groups = [
+          ['Atrasados', tasks.filter(t => t.d < 0)],
+          ['Para hoje', tasks.filter(t => t.d === 0)],
+          ['Próximos 7 dias', tasks.filter(t => t.d > 0)]
+        ].filter(g => g[1].length);
+        if (!groups.length) {
+          box.innerHTML = '<div class="empty"><h3>Nada pendente</h3><p>Quando você agendar um retorno ou uma visita, ele aparece aqui.</p></div>';
+          return;
+        }
+        box.innerHTML = groups.map(([title, list]) => `
+          <div><h2>${title}<span>${list.length}</span></h2><ul>${list.map(t => {
+            const l = t.lead;
+            const id = escapeHtml(l.id);
+            const tone = t.d < 0 ? 'overdue' : t.d === 0 ? 'today' : '';
+            let extra = '';
+            if (t.kind === 'follow') {
+              extra = `<button type="button" class="text-btn" data-task="done" data-id="${id}">Feito</button>
+                       <button type="button" class="text-btn" data-task="snooze" data-id="${id}">Amanhã</button>`;
+            } else if (l.address || l.neighborhood) {
+              extra = `<a class="icon-btn" target="_blank" rel="noopener" aria-label="Obter rota" title="Obter rota" href="${wazeUrl(l)}">${icon('route')}</a>`;
+            }
+            return `<li class="task">
+              <div class="card-body-trigger" data-id="${id}" tabindex="0" role="button">
+                <span class="badge-due ${tone}">${taskText(t)}</span>
+                <strong>${escapeHtml(leadTitle(l))}</strong>
+                <small>${escapeHtml(l.ownerName || 'Proprietário')}, ${escapeHtml(kindPhrase(l).toLowerCase())}</small>
+              </div>
+              <div class="task-actions">${extra}${callButtonHtml(l)}${waButtonHtml(l, 'btn-wa', 16, 'WhatsApp')}</div>
+            </li>`;
+          }).join('')}</ul></div>`).join('');
+      }
+
+      function renderFunnel() {
+        const bar = $('funnelBar');
+        bar.innerHTML = STAGES.map(k => {
+          const n = leads.filter(l => l.status === k).length;
+          const label = `${STATUS_CONFIG[k].short}: ${n}`;
+          return n ? `<button type="button" data-stage="${k}" style="flex-grow:${n};--c:${stageColor(k)}" title="${label}" aria-label="Filtrar ${label}"></button>` : '';
+        }).join('');
+      }
+
+      function renderApp() {
+        updateNeighborhoodOptions();
+        updateBackupBanner();
+
+        const isToday = currentView === 'TODAY';
+        const tasks = buildTasks();
+        const due = tasks.filter(t => t.d <= 0).length;
+        $('todayBadge').textContent = due;
+        $('todayBadge').classList.toggle('hidden', !due);
+
+        $('pageTitle').textContent = isToday ? 'Hoje' : currentView === 'KANBAN' ? 'Funil' : 'Carteira';
+        $('pageSub').textContent = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+
+        $('seedBanner').classList.toggle('hidden', !leads.some(l => l.isSeed));
+        $('offlineBanner').classList.toggle('hidden', navigator.onLine);
+
+        const activeLeads = leads.filter(l => l.status !== 'DESCARTADO');
+        $('kpiTotal').textContent = activeLeads.length;
+
+        // Valor total dos imóveis captados (cadastros de exemplo ficam de fora)
+        const captured = leads.filter(l => l.status === 'CAPTADO' && !l.isSeed);
+        const capturedValue = captured.reduce((sum, l) => sum + parseMoney(l.price), 0);
+        const capturedNoValue = captured.filter(l => !parseMoney(l.price)).length;
+        $('valueCaptured').textContent = formatMoneyBR(capturedValue);
+        $('valueCapturedSub').textContent =
+          `${captured.length} ${captured.length === 1 ? 'imóvel captado' : 'imóveis captados'}` +
+          (capturedNoValue ? `, ${capturedNoValue} sem valor informado` : '');
+
+        $('kpiWaiting').textContent = leads.filter(l => STATUS_CONFIG[l.status].group === 'WAITING').length;
+        $('kpiNegotiating').textContent = leads.filter(l => STATUS_CONFIG[l.status].group === 'NEGOTIATING').length;
+        $('kpiCaptured').textContent = leads.filter(l => STATUS_CONFIG[l.status].group === 'CAPTURED').length;
+        renderFunnel();
+
+        document.querySelectorAll('.kpi-card').forEach(btn => {
+          const on = btn.dataset.kpi === filterKpi && !filterStatus;
+          btn.classList.toggle('active', on);
+          btn.setAttribute('aria-pressed', on);
+        });
+
+        const filtered = getFilteredLeads();
+        const hiddenDiscarded = filterStatus ? 0 : leads.filter(l => l.status === 'DESCARTADO').length;
+        $('resultsCount').textContent =
+          (filtered.length === 1 ? '1 captação' : `${filtered.length} captações`) +
+          (hiddenDiscarded ? `, ${hiddenDiscarded} descartada${hiddenDiscarded === 1 ? '' : 's'} oculta${hiddenDiscarded === 1 ? '' : 's'}` : '');
+
+        const overdue = leads.filter(l => { const d = dueDays(l); return d !== null && d < 0; }).length;
+        const btnOverdue = $('btnOverdue');
+        btnOverdue.textContent = `${overdue} retorno${overdue === 1 ? '' : 's'} atrasado${overdue === 1 ? '' : 's'}`;
+        btnOverdue.classList.toggle('hidden', overdue === 0 || filterFollow === 'OVERDUE');
+
+        const pend = pendingNeighborhoodLeads().length;
+        const btnFill = $('btnFillNeighborhoods');
+        if (!bulkRunning) btnFill.textContent = `Buscar bairros pendentes (${pend})`;
+        btnFill.classList.toggle('hidden', pend === 0);
+
+        const extraFilters = [filterNeighborhood, filterStatus, filterFollow, sortBy].filter(Boolean).length;
+        $('filterCount').textContent = extraFilters;
+        $('filterCount').classList.toggle('hidden', !extraFilters);
+
+        const hasActiveFilters = filterKpi !== 'ALL' || filterSearch || filterNeighborhood || filterStatus || filterType || filterFollow;
+        $('btnResetFilters').classList.toggle('hidden', !hasActiveFilters);
+
+        const isEmpty = !isToday && filtered.length === 0;
+        ['summary', 'toolbar', 'resultsBar'].forEach(id => $(id).classList.toggle('hidden', isToday));
+        $('todayContainer').classList.toggle('hidden', !isToday);
+        $('emptyState').classList.toggle('hidden', !isEmpty);
+        $('cardsContainer').classList.toggle('hidden', isEmpty || currentView !== 'CARDS');
+        $('kanbanContainer').classList.toggle('hidden', isEmpty || currentView !== 'KANBAN');
+
+        if (isToday) renderToday(tasks);
+        else if (!isEmpty) {
+          if (currentView === 'CARDS') renderCards(filtered);
+          else renderKanban(filtered);
+        }
+
+        // Mantém os detalhes abertos em dia (ex.: alteração vinda da nuvem)
+        if (activeDetailId && !$('detailModal').classList.contains('hidden')) {
+          const open = leads.find(l => l.id === activeDetailId);
+          if (open) renderDetail(open); else closeModal('detailModal');
+        }
+      }
+
+      function statusSelectHtml(lead) {
+        return `<select data-id="${escapeHtml(lead.id)}" aria-label="Mudar etapa" class="status-select quick-status-select">
+          ${Object.entries(STATUS_CONFIG).map(([key, cfg]) =>
+            `<option value="${key}" ${lead.status === key ? 'selected' : ''}>${cfg.short}</option>`).join('')}
+        </select>`;
+      }
+
+      function specsHtml(lead) {
+        const spec = (name, value, label) => value
+          ? `<span class="spec" title="${label}">${icon(name, 'sm')}<span>${escapeHtml(value)}</span><span class="sr-only">${label}</span></span>` : '';
+        const html = spec('ruler', lead.area ? `${lead.area} m²` : (lead.builtArea ? `${lead.builtArea} m²` : ''), 'área')
+          + spec('bed', lead.bedrooms, 'quartos')
+          + spec('bath', lead.bathrooms, 'banheiros')
+          + spec('car', lead.parking, 'vagas');
+        return html ? `<div class="specs">${html}</div>` : '';
+      }
+
+      function renderCards(items) {
+        const container = $('cardsContainer');
+        container.innerHTML = '';
+
+        items.forEach(lead => {
+          const title = leadTitle(lead);
+          const address = title === lead.address ? 'Bairro não informado' : (lead.address || 'Endereço não informado');
+          const badges = followBadge(lead);
+          const card = document.createElement('article');
+          card.className = 'lead-card';
+          card.style.setProperty('--c', stageColor(lead.status));
+          card.innerHTML = `
+            <div class="card-body card-body-trigger" data-id="${escapeHtml(lead.id)}" tabindex="0" role="button"
+                 aria-label="Abrir detalhes: ${escapeHtml(lead.propertyType)} em ${escapeHtml(title)}">
+              <div class="card-head">
+                <span class="type-tile">${icon(TYPE_ICONS[lead.propertyType] || 'home')}</span>
+                <div class="card-title-box">
+                  <h3 class="card-title">${escapeHtml(title)}</h3>
+                  <p class="card-kind">${escapeHtml(kindPhrase(lead))}</p>
+                  <p class="card-address">${escapeHtml(address)}</p>
+                </div>
+              </div>
+              <div class="card-price-row">
+                <span class="card-price${lead.price ? '' : ' empty'}">${lead.price ? 'R$ ' + escapeHtml(lead.price) : 'Valor a consultar'}</span>
+                ${specsHtml(lead)}
+              </div>
+              <div class="card-owner"><span>${escapeHtml(lead.ownerName || 'Proprietário')}</span><small>${escapeHtml(lead.phone)}</small></div>
+              ${badges ? `<div class="badges">${badges}</div>` : ''}
+              ${lead.notes ? `<p class="card-notes">${escapeHtml(lead.notes)}</p>` : ''}
+            </div>
+            <div class="card-actions">
+              ${statusSelectHtml(lead)}
+              ${callButtonHtml(lead)}
+              ${waButtonHtml(lead, 'btn-wa', 16, 'WhatsApp')}
+            </div>`;
+          container.appendChild(card);
+        });
+      }
+
+      function renderKanban(items) {
+        const board = $('kanbanBoard');
+        const scroll = board.scrollLeft;
+        const canDrag = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+        const keys = Object.keys(STATUS_CONFIG).filter(k => k !== 'DESCARTADO' || filterStatus === 'DESCARTADO');
+
+        $('stageTabs').innerHTML = keys.map(k =>
+          `<button type="button" data-tab="${k}" style="--c:${stageColor(k)}"><i></i>${STATUS_CONFIG[k].short} ${items.filter(l => l.status === k).length}</button>`).join('');
+
+        board.innerHTML = keys.map(k => {
+          const colItems = items.filter(l => l.status === k);
+          const total = colItems.reduce((s, l) => s + parseMoney(l.price), 0);
+          return `<div class="col" data-col="${k}">
+            <div class="col-head" style="--c:${stageColor(k)}"><i></i><span>${STATUS_CONFIG[k].short}</span><b>${colItems.length}</b></div>
+            ${total ? `<div class="col-sum">${formatMoneyBR(total)}</div>` : ''}
+            ${colItems.length ? colItems.map(lead => `
+              <div class="mini card-body-trigger" data-id="${escapeHtml(lead.id)}" tabindex="0" role="button" draggable="${canDrag}"
+                   aria-label="Abrir detalhes: ${escapeHtml(lead.propertyType)} em ${escapeHtml(leadTitle(lead))}">
+                <div class="mini-title">${escapeHtml(leadTitle(lead))}</div>
+                <small>${escapeHtml(lead.ownerName || 'Proprietário')}, ${escapeHtml(lead.propertyType.toLowerCase())}</small>
+                ${lead.price ? `<span class="mini-price">R$ ${escapeHtml(lead.price)}</span>` : ''}
+                ${followBadge(lead) ? `<div class="badges">${followBadge(lead)}</div>` : ''}
+                <div class="mini-actions">${statusSelectHtml(lead)}${callButtonHtml(lead)}${waButtonHtml(lead, 'btn-wa', 16, '')}</div>
+              </div>`).join('') : '<div class="col-empty">Nenhum imóvel nesta etapa</div>'}
+          </div>`;
+        }).join('');
+        board.scrollLeft = scroll;
+      }
+
+      /* ---------- Alterações rápidas com "Desfazer" ---------- */
+      function changeLead(id, mutate, message) {
+        const lead = leads.find(l => l.id === id);
+        if (!lead) return;
+        const before = JSON.stringify(lead);
+        mutate(lead);
+        lead.isSeed = false;
+        saveLeads();
+        renderApp();
+        showToast(message, 'Desfazer', () => {
+          const i = leads.findIndex(l => l.id === id);
+          if (i === -1) return;
+          const old = JSON.parse(before);
+          // preserva o vínculo atual com a agenda para não duplicar eventos
+          ['calendarEventId', 'calendarKey', 'followEventId', 'followKey'].forEach(k => { old[k] = leads[i][k]; });
+          leads[i] = old;
+          saveLeads();
+          renderApp();
+          showToast('Alteração desfeita.');
+        });
+      }
+
+      function setStatus(id, status) {
+        const lead = leads.find(l => l.id === id);
+        if (!lead || !isStatus(status) || lead.status === status) return;
+        // Visita precisa de data: abre o cadastro já na etapa certa
+        if (status === 'VISITA_AGENDADA' && !lead.visitDate) {
+          renderApp();
+          if (!$('detailModal').classList.contains('hidden')) closeModal('detailModal');
+          openFormModal(lead);
+          $('fieldStatus').value = status;
+          updateVisitFields();
+          formDirty = true;
+          setTimeout(() => { $('fieldVisitDate').scrollIntoView({ block: 'center' }); $('fieldVisitDate').focus(); }, 80);
+          showToast('Informe a data da visita e salve.');
+          return;
+        }
+        const message = status === 'CAPTADO' && !lead.authorized
+          ? 'Captado! Falta marcar a Autorização / LGPD.'
+          : `Etapa: ${STATUS_CONFIG[status].short}`;
+        changeLead(id, (l) => {
+          l.status = status;
+          l.logs.unshift({ date: getNowFormatted(), text: `Etapa alterada para: ${STATUS_CONFIG[status].short}` });
+        }, message);
+      }
+
+      function wazeUrl(lead) {
+        const where = [lead.address || lead.neighborhood, 'Limeira SP'].filter(Boolean).join(', ');
+        return 'https://waze.com/ul?q=' + encodeURIComponent(where) + '&navigate=yes';
+      }
+
+      /* ---------- Busca automática de bairro pelo endereço ---------- */
+      const CITY = 'Limeira';
+      const UF = 'SP';
+      let bairroAuto = false;   // o bairro atual foi preenchido pela busca (não digitado)
+      let condoAuto = false;    // o nome do condomínio veio do endereço (ainda não foi editado)
+      let lookupSeq = 0;
+      let lookupTimer = null;
+      let bulkRunning = false;
+
+      function parseAddress(text) {
+        let t = String(text || '').replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
+        let cep = '';
+        const mc = t.match(/\b(\d{5})-?(\d{3})\b/);
+        if (mc) { cep = mc[1] + mc[2]; t = t.replace(mc[0], ' ').replace(/\s+/g, ' ').trim(); }
+        let street = t, number = null, m;
+        if (t.indexOf(',') !== -1) {
+          street = t.slice(0, t.indexOf(',')).trim();
+          m = t.slice(t.indexOf(',') + 1).match(/\d+/);
+          if (m) number = parseInt(m[0], 10);
+        } else if ((m = t.match(/^(.*?)\s+n[º°o.]*\s*(\d+)\b/i))) {
+          street = m[1].trim();
+          number = parseInt(m[2], 10);
+        } else if ((m = t.match(/^(.*\D)\s+(\d{1,5})$/))) {
+          street = m[1].trim();
+          number = parseInt(m[2], 10);
+        }
+        street = street.replace(/\s*-\s*$/, '').trim();
+        const typeMatch = street.match(/^(rua|r|avenida|av|travessa|tv|alameda|al|estrada|est|rodovia|rod|praca|pca|largo|viela)\b\.?\s+/i);
+        const type = typeMatch ? norm(typeMatch[1]) : '';
+        let core = street.replace(typeMatch ? typeMatch[0] : '', '');
+        core = core.replace(/^((dr|dra|prof|profa|eng|cel|cap|pe|padre|major|gen|des|vereador|ver|cons|dep|sen|sr|sra)\.?\s+)+/i, '').trim();
+        return { cep, street, core, type, number };
+      }
+
+      function typeGroup(t) {
+        t = norm(t);
+        if (/^(r|rua)$/.test(t)) return 'rua';
+        if (/^(av|avenida)$/.test(t)) return 'avenida';
+        if (/^(tv|travessa)$/.test(t)) return 'travessa';
+        if (/^(al|alameda)$/.test(t)) return 'alameda';
+        if (/^(est|estrada)$/.test(t)) return 'estrada';
+        if (/^(rod|rodovia)$/.test(t)) return 'rodovia';
+        return t;
+      }
+
+      function numberFits(compl, n) {
+        if (!compl || n === null) return true;
+        const c = norm(compl);
+        if (/lado par/.test(c) && n % 2 !== 0) return false;
+        if (/lado impar/.test(c) && n % 2 !== 1) return false;
+        let m;
+        if ((m = c.match(/de\s+(\d+)\s+a\s+(\d+)/))) return n >= +m[1] && n <= +m[2];
+        if ((m = c.match(/de\s+(\d+)\s+ao\s+fim/))) return n >= +m[1];
+        if ((m = c.match(/ate\s+(\d+)/))) return n <= +m[1];
+        return true;
+      }
+
+      function uniqueNames(list) {
+        const seen = new Set();
+        const out = [];
+        list.forEach(n => {
+          const name = String(n || '').trim();
+          const k = norm(name);
+          if (name && !seen.has(k)) { seen.add(k); out.push(name); }
+        });
+        return out;
+      }
+
+      async function getJson(url) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 9000);
+        try {
+          const res = await fetch(url, { signal: ctrl.signal });
+          if (!res.ok) return null;
+          return await res.json();
+        } finally { clearTimeout(timer); }
+      }
+
+      async function viaCepByStreet(p) {
+        if (!p.core || p.core.length < 3) return [];
+        let data = await getJson(`https://viacep.com.br/ws/${UF}/${encodeURIComponent(CITY)}/${encodeURIComponent(p.core)}/json/`);
+        if ((!Array.isArray(data) || !data.length) && norm(p.core) !== p.core.toLowerCase()) {
+          data = await getJson(`https://viacep.com.br/ws/${UF}/${encodeURIComponent(CITY)}/${encodeURIComponent(norm(p.core))}/json/`);
+        }
+        if (!Array.isArray(data) || !data.length) return [];
+        const nc = norm(p.core);
+        let items = data.filter(i => i && i.bairro && norm(i.logradouro).includes(nc));
+        if (p.type) {
+          const g = typeGroup(p.type);
+          const sameType = items.filter(i => typeGroup(norm(i.logradouro).split(' ')[0]) === g);
+          if (sameType.length) items = sameType;
+        }
+        const fit = items.filter(i => numberFits(i.complemento, p.number));
+        // se o número cai numa faixa explícita (ex.: "de 1000 ao fim"), ela vale mais que registros sem faixa
+        const exact = p.number !== null ? fit.filter(i => i.complemento) : [];
+        return uniqueNames((exact.length ? exact : (fit.length ? fit : items)).map(i => i.bairro));
+      }
+
+      async function viaCepByCep(cep) {
+        const d = await getJson(`https://viacep.com.br/ws/${cep}/json/`);
+        return d && !d.erro && d.bairro ? uniqueNames([d.bairro]) : [];
+      }
+
+      async function nominatim(p) {
+        const q = `${p.street}${p.number !== null ? ' ' + p.number : ''}, ${CITY}, ${UF}, Brasil`;
+        const d = await getJson(`https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=3&countrycodes=br&accept-language=pt-BR&q=${encodeURIComponent(q)}`);
+        if (!Array.isArray(d)) return [];
+        return uniqueNames(d.map(i => i.address && (i.address.suburb || i.address.neighbourhood || i.address.city_district || i.address.quarter)));
+      }
+
+      async function findNeighborhoods(p) {
+        let names = [];
+        if (p.cep) { try { names = await viaCepByCep(p.cep); } catch (e) { names = []; } if (names.length) return { names, source: 'Correios' }; }
+        try { names = await viaCepByStreet(p); } catch (e) { names = []; }
+        if (names.length) return { names, source: 'Correios' };
+        try { names = await nominatim(p); } catch (e) { names = []; }
+        return { names, source: 'OpenStreetMap' };
+      }
+
+      async function lookupNeighborhood(manual) {
+        const bEl = $('fieldNeighborhood');
+        const hint = $('neighborhoodHint');
+        const choices = $('neighborhoodChoices');
+        choices.innerHTML = '';
+        const p = parseAddress($('fieldAddress').value);
+        if (!p.street && !p.cep) {
+          hint.textContent = manual ? 'Digite o endereço (rua e número) para buscar o bairro.' : '';
+          return;
+        }
+        if (!manual && bEl.value.trim() && !bairroAuto) { hint.textContent = ''; return; }
+        if (!navigator.onLine) { hint.textContent = 'Sem internet: pode deixar o bairro em branco e completar depois.'; return; }
+        const seq = ++lookupSeq;
+        hint.textContent = 'Buscando bairro…';
+        let res = null;
+        try { res = await findNeighborhoods(p); } catch (e) { res = null; }
+        if (seq !== lookupSeq) return;
+        if (!res || !res.names.length) {
+          hint.textContent = 'Não encontrei o bairro. Pode deixar em branco e completar depois.';
+          if (bairroAuto) { bEl.value = ''; bairroAuto = false; }
+          return;
+        }
+        if (res.names.length === 1) {
+          bEl.value = canonicalNeighborhood(res.names[0]);
+          bairroAuto = true;
+          formDirty = true;
+          hint.textContent = `Bairro encontrado pelo endereço (${res.source}). Confira e corrija se precisar.`;
+          return;
+        }
+        if (bairroAuto) { bEl.value = ''; bairroAuto = false; }
+        hint.textContent = 'Essa rua passa por mais de um bairro. Toque no correto:';
+        res.names.forEach(n => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'btn-chip-small';
+          b.textContent = n;
+          b.addEventListener('click', () => {
+            bEl.value = canonicalNeighborhood(n);
+            bairroAuto = true;
+            formDirty = true;
+            choices.innerHTML = '';
+            hint.textContent = 'Bairro escolhido.';
+          });
+          choices.appendChild(b);
+        });
+      }
+
+      function pendingNeighborhoodLeads() {
+        return leads.filter(l => !l.isSeed && l.neighborhood === 'Sem bairro' && l.address);
+      }
+
+      async function fillPendingNeighborhoods() {
+        if (bulkRunning) return;
+        if (!navigator.onLine) { showToast('Sem internet no momento.'); return; }
+        const list = pendingNeighborhoodLeads();
+        if (!list.length) return;
+        bulkRunning = true;
+        $('btnFillNeighborhoods').disabled = true;
+        let filled = 0, manual = 0;
+        for (let i = 0; i < list.length; i++) {
+          $('btnFillNeighborhoods').textContent = `Buscando ${i + 1}/${list.length}…`;
+          const p = parseAddress(list[i].address);
+          if (p.street || p.cep) {
+            let res = null;
+            try { res = await findNeighborhoods(p); } catch (e) { res = null; }
+            if (res && res.names.length === 1) {
+              list[i].neighborhood = canonicalNeighborhood(res.names[0]);
+              filled++;
+            } else if (res && res.names.length > 1) {
+              manual++;
+            }
+          }
+          await new Promise(r => setTimeout(r, 1100)); // respeita o limite de 1 busca por segundo
+        }
+        bulkRunning = false;
+        $('btnFillNeighborhoods').disabled = false;
+        if (filled) saveLeads();
+        renderApp();
+        showToast(`${filled} bairro(s) preenchido(s)` + (manual ? `; ${manual} rua(s) passam por vários bairros (escolha ao editar).` : '.'));
+      }
+
+      function leadTitle(l) {
+        return l.neighborhood && l.neighborhood !== 'Sem bairro' ? l.neighborhood : (l.address || 'Sem bairro');
+      }
+
+      /* ---------- Formulário ---------- */
+      function selectPropertyTypeBtn(typeVal) {
+        $('fieldPropertyType').value = typeVal;
+        document.querySelectorAll('.prop-type-btn').forEach(btn => {
+          btn.classList.toggle('selected', btn.dataset.val === typeVal);
+        });
+        updateCondoFields();
+      }
+
+      /* Mostra só os campos que fazem sentido para o tipo escolhido */
+      function updateCondoFields() {
+        const type = $('fieldPropertyType').value;
+        const isApt = type === 'Apartamento';
+        const isCasa = type === 'Casa';
+        const inCondo = isApt || (isCasa && $('fieldInCondo').checked);
+        $('condoBox').classList.toggle('hidden', !(isApt || isCasa));
+        $('condoCheckRow').classList.toggle('hidden', !isCasa);
+        $('aptFields').classList.toggle('hidden', !isApt);
+        $('condoFields').classList.toggle('hidden', !inCondo);
+      }
+
+      /* Data e horário da visita aparecem só com o status "Visita Agendada" */
+      function updateVisitFields() {
+        $('visitBox').classList.toggle('hidden', $('fieldStatus').value !== 'VISITA_AGENDADA');
+      }
+
+      /* Se o endereço trouxer "Condomínio ...", preenche o nome sozinho (sem sobrescrever o que foi digitado) */
+      function suggestCondoFromAddress() {
+        const m = $('fieldAddress').value.match(/cond(?:om[ií]nio|\.)\s*([^,\-\n]+)/i);
+        if (!m) return;
+        const name = m[1].trim();
+        if (!name || ($('fieldCondoName').value.trim() && !condoAuto)) return;
+        $('fieldCondoName').value = name;
+        condoAuto = true;
+        if ($('fieldPropertyType').value === 'Casa') $('fieldInCondo').checked = true;
+        updateCondoFields();
+      }
+
+      function openFormModal(leadToEdit) {
+        $('leadForm').reset();
+        formSession++;
+        $('phoneHint').textContent = '';
+        $('locationHint').textContent = '';
+        ['fieldNeighborhood', 'fieldPhone'].forEach(id => $(id).setCustomValidity(''));
+        bairroAuto = false;
+        condoAuto = false;
+        lookupSeq++;
+        clearTimeout(lookupTimer);
+        $('neighborhoodHint').textContent = '';
+        $('neighborhoodChoices').innerHTML = '';
+
+        if (leadToEdit) {
+          $('formModalTitle').textContent = 'Editar captação';
+          $('leadId').value = leadToEdit.id;
+          selectPropertyTypeBtn(leadToEdit.propertyType);
+          $('fieldNeighborhood').value = leadToEdit.neighborhood === 'Sem bairro' ? '' : leadToEdit.neighborhood;
+          $('fieldPurpose').value = leadToEdit.purpose;
+          $('fieldAddress').value = leadToEdit.address;
+          $('fieldOwnerName').value = leadToEdit.ownerName;
+          $('fieldPhone').value = leadToEdit.phone;
+          $('fieldSource').value = leadToEdit.source;
+          $('fieldStatus').value = leadToEdit.status;
+          $('fieldFollowUp').value = leadToEdit.followUp;
+          $('fieldFollowUpTime').value = leadToEdit.followUpTime;
+          $('fieldVisitDate').value = leadToEdit.visitDate;
+          $('fieldVisitTime').value = leadToEdit.visitTime;
+          $('fieldPrice').value = leadToEdit.price;
+          $('fieldArea').value = leadToEdit.area;
+          $('fieldBedrooms').value = leadToEdit.bedrooms;
+          $('fieldSuites').value = leadToEdit.suites;
+          $('fieldParking').value = leadToEdit.parking;
+          $('fieldBuiltArea').value = leadToEdit.builtArea;
+          $('fieldBathrooms').value = leadToEdit.bathrooms;
+          $('fieldIptu').value = leadToEdit.iptu;
+          $('fieldRegistration').value = leadToEdit.registration;
+          $('fieldInCondo').checked = leadToEdit.inCondo;
+          $('fieldCondoName').value = leadToEdit.condoName;
+          $('fieldCondoFee').value = leadToEdit.condoFee;
+          $('fieldAptBlock').value = leadToEdit.aptBlock;
+          $('fieldAptFloor').value = leadToEdit.aptFloor;
+          $('fieldAptUnit').value = leadToEdit.aptUnit;
+          $('fieldAuthorized').checked = leadToEdit.authorized;
+          $('fieldHasPhotos').checked = leadToEdit.hasPhotos;
+          $('fieldNotes').value = leadToEdit.notes;
+        } else {
+          $('formModalTitle').textContent = 'Nova captação';
+          $('leadId').value = '';
+          selectPropertyTypeBtn('Casa');
+          $('fieldStatus').value = 'IDENTIFICADO';
+        }
+        updateCondoFields();
+        updateVisitFields();
+        $('moreDetails').open = ['fieldArea', 'fieldBuiltArea', 'fieldBedrooms', 'fieldSuites', 'fieldBathrooms', 'fieldParking', 'fieldIptu', 'fieldRegistration'].some(f => $(f).value);
+        formDirty = false;
+        openModal('formModal');
+        if (leadToEdit && !$('fieldNeighborhood').value && $('fieldAddress').value) {
+          setTimeout(() => lookupNeighborhood(false), 300);
+        }
+      }
+
+      function setInvalid(el, msg) {
+        el.setCustomValidity(msg);
+        el.reportValidity();
+        el.focus();
+      }
+
+      function warnIfCaptadoWithoutAuth(lead) {
+        if (lead.status === 'CAPTADO' && !lead.authorized) {
+          showToast('Atenção: imóvel captado sem "Autorização / LGPD OK" marcada.');
+        }
+      }
+
+      function commitLead(id, data) {
+        if (id) {
+          const idx = leads.findIndex(l => l.id === id);
+          if (idx !== -1) {
+            const old = leads[idx];
+            const updated = sanitizeLead({ ...old, ...data, logs: old.logs, createdAt: old.createdAt }, new Set(), {});
+            if (updated.status !== old.status) {
+              updated.logs.unshift({ date: getNowFormatted(), text: `Status alterado para: ${STATUS_CONFIG[updated.status].label}` });
+            }
+            leads[idx] = updated;
+            showToast('Captação atualizada!');
+            warnIfCaptadoWithoutAuth(updated);
+          }
+        } else {
+          const created = sanitizeLead({
+            ...data,
+            id: uid(),
+            logs: [{ date: getNowFormatted(), text: 'Captação cadastrada no aplicativo.' }],
+            createdAt: Date.now()
+          }, new Set(leads.map(l => l.id)), {});
+          leads.unshift(created);
+          showToast('Nova captação salva!');
+          warnIfCaptadoWithoutAuth(created);
+        }
+        saveLeads();
+        formDirty = false;
+        closeModal('formModal');
+        renderApp();
+      }
+
+      $('leadForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = $('leadId').value;
+        const neighborhoodEl = $('fieldNeighborhood');
+        const phoneEl = $('fieldPhone');
+
+        const neighborhood = canonicalNeighborhood(neighborhoodEl.value); // pode ficar vazio
+
+        const phoneDigits = digitsOnly(phoneEl.value);
+        if (phoneDigits.length < 10 || phoneDigits.length > 11) {
+          setInvalid(phoneEl, 'Informe o telefone com DDD (10 ou 11 dígitos).');
+          return;
+        }
+
+        const isVisit = $('fieldStatus').value === 'VISITA_AGENDADA';
+        if (isVisit && !ISO_RE.test($('fieldVisitDate').value)) {
+          setInvalid($('fieldVisitDate'), 'Informe a data da visita.');
+          return;
+        }
+
+        // Dados de condomínio e apartamento só são gravados quando o tipo do imóvel os usa
+        const propertyType = $('fieldPropertyType').value;
+        const isApt = propertyType === 'Apartamento';
+        const inCondo = isApt || (propertyType === 'Casa' && $('fieldInCondo').checked);
+
+        const data = {
+          propertyType,
+          neighborhood,
+          purpose: $('fieldPurpose').value,
+          address: $('fieldAddress').value,
+          ownerName: $('fieldOwnerName').value,
+          phone: phoneEl.value,
+          source: $('fieldSource').value,
+          status: $('fieldStatus').value,
+          followUp: $('fieldFollowUp').value,
+          followUpTime: $('fieldFollowUp').value ? $('fieldFollowUpTime').value : '',
+          visitDate: isVisit ? $('fieldVisitDate').value : '',
+          visitTime: isVisit ? $('fieldVisitTime').value : '',
+          price: $('fieldPrice').value,
+          area: $('fieldArea').value,
+          bedrooms: $('fieldBedrooms').value,
+          suites: $('fieldSuites').value,
+          parking: $('fieldParking').value,
+          bathrooms: $('fieldBathrooms').value,
+          builtArea: $('fieldBuiltArea').value,
+          iptu: $('fieldIptu').value,
+          registration: $('fieldRegistration').value,
+          inCondo,
+          condoName: inCondo ? $('fieldCondoName').value : '',
+          condoFee: inCondo ? $('fieldCondoFee').value : '',
+          aptBlock: isApt ? $('fieldAptBlock').value : '',
+          aptFloor: isApt ? $('fieldAptFloor').value : '',
+          aptUnit: isApt ? $('fieldAptUnit').value : '',
+          authorized: $('fieldAuthorized').checked,
+          hasPhotos: $('fieldHasPhotos').checked,
+          notes: $('fieldNotes').value
+        };
+
+        const dup = leads.find(l => l.id !== id && !l.isSeed && digitsOnly(l.phone) === phoneDigits);
+        if (dup) {
+          openConfirm(
+            'Telefone já cadastrado',
+            `Este telefone já está em "${dup.ownerName || 'Proprietário'} — ${dup.neighborhood}". Deseja salvar mesmo assim?`,
+            () => commitLead(id, data),
+            { okLabel: 'Salvar mesmo assim', danger: false }
+          );
+          return;
+        }
+        commitLead(id, data);
+      });
+
+      ['fieldNeighborhood', 'fieldPhone'].forEach(fid => {
+        $(fid).addEventListener('input', (e) => e.target.setCustomValidity(''));
+      });
+
+      $('leadForm').addEventListener('input', () => { formDirty = true; });
+      $('leadForm').addEventListener('change', () => { formDirty = true; });
+
+      document.querySelectorAll('.prop-type-btn').forEach(btn => {
+        btn.addEventListener('click', () => { selectPropertyTypeBtn(btn.dataset.val); formDirty = true; });
+      });
+
+      $('fieldAddress').addEventListener('input', () => {
+        suggestCondoFromAddress();
+        clearTimeout(lookupTimer);
+        lookupTimer = setTimeout(() => lookupNeighborhood(false), 900);
+      });
+      $('fieldAddress').addEventListener('blur', () => {
+        clearTimeout(lookupTimer);
+        lookupNeighborhood(false);
+      });
+      $('fieldNeighborhood').addEventListener('input', () => {
+        bairroAuto = false;
+        $('neighborhoodChoices').innerHTML = '';
+        $('neighborhoodHint').textContent = '';
+      });
+      $('btnFindNeighborhood').addEventListener('click', () => lookupNeighborhood(true));
+      $('btnFillNeighborhoods').addEventListener('click', fillPendingNeighborhoods);
+      window.addEventListener('online', () => renderApp());
+      window.addEventListener('offline', () => renderApp());
+
+      $('fieldPhone').addEventListener('input', (e) => {
+        e.target.value = formatPhoneMask(e.target.value);
+        const d = digitsOnly(e.target.value);
+        const dup = d.length >= 10 && leads.find(l => l.id !== $('leadId').value && !l.isSeed && digitsOnly(l.phone) === d);
+        $('phoneHint').textContent = dup ? `Já cadastrado: ${dup.ownerName || 'Proprietário'}, ${leadTitle(dup)}` : '';
+      });
+
+      /* ---------- "Estou em frente": endereço pela localização do aparelho ---------- */
+      $('btnUseLocation').addEventListener('click', () => {
+        const hint = $('locationHint');
+        if (!navigator.geolocation) { hint.textContent = 'Este aparelho não informa a localização. Digite o endereço.'; return; }
+        if (!navigator.onLine) { hint.textContent = 'Sem internet: digite o endereço.'; return; }
+        const session = formSession;
+        const btn = $('btnUseLocation');
+        const fail = (msg) => { btn.disabled = false; if (session === formSession) hint.textContent = msg; };
+        btn.disabled = true;
+        hint.textContent = 'Localizando…';
+        navigator.geolocation.getCurrentPosition(async (pos) => {
+          let data = null;
+          try {
+            data = await getJson(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&zoom=18&accept-language=pt-BR&lat=${pos.coords.latitude}&lon=${pos.coords.longitude}`);
+          } catch (e) { data = null; }
+          btn.disabled = false;
+          if (session !== formSession) return;
+          const a = (data && data.address) || {};
+          if (!a.road) { hint.textContent = 'Não achei a rua aqui. Digite o endereço.'; return; }
+          $('fieldAddress').value = a.house_number ? `${a.road}, ${a.house_number}` : a.road;
+          hint.textContent = 'Endereço preenchido pela localização. Confira a rua e o número.';
+          formDirty = true;
+          if (!$('fieldNeighborhood').value.trim() || bairroAuto) { $('fieldNeighborhood').value = ''; bairroAuto = false; }
+          suggestCondoFromAddress();
+          clearTimeout(lookupTimer);
+          await lookupNeighborhood(false);
+          const fallback = a.suburb || a.neighbourhood || a.quarter;
+          if (session === formSession && fallback && !$('fieldNeighborhood').value.trim() && !$('neighborhoodChoices').children.length) {
+            $('fieldNeighborhood').value = canonicalNeighborhood(fallback);
+            bairroAuto = true;
+            $('neighborhoodHint').textContent = 'Bairro pela localização. Confira.';
+          }
+        }, (err) => {
+          fail(err && err.code === 1 ? 'Localização bloqueada. Libere nas permissões do navegador ou digite o endereço.' : 'Não consegui a localização. Digite o endereço.');
+        }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 });
+      });
+      $('fieldPrice').addEventListener('input', (e) => { e.target.value = formatCurrencyInput(e.target.value); });
+      $('fieldIptu').addEventListener('input', (e) => { e.target.value = formatCurrencyInput(e.target.value); });
+      $('fieldCondoFee').addEventListener('input', (e) => { e.target.value = formatCurrencyInput(e.target.value); });
+      $('fieldInCondo').addEventListener('change', updateCondoFields);
+      $('fieldStatus').addEventListener('change', updateVisitFields);
+      $('btnCalendar').addEventListener('click', () => {
+        if (window.CaptacaoSync && window.CaptacaoSync.syncCalendar) window.CaptacaoSync.syncCalendar();
+      });
+      $('fieldCondoName').addEventListener('input', () => { condoAuto = false; });
+
+      /* ---------- Detalhes ---------- */
+      function renderDetail(lead) {
+        $('detailTypeBadge').textContent = kindPhrase(lead);
+        $('detailNeighborhood').textContent = leadTitle(lead);
+        $('detailOwner').textContent = lead.ownerName || 'Proprietário não identificado';
+        $('detailAddress').textContent = lead.address || 'Endereço não informado';
+        $('detailPhoneText').textContent = lead.phone || 'Sem telefone';
+        $('detailSource').textContent = lead.source || 'Origem não informada';
+
+        const call = $('detailCallBtn');
+        const tel = telUrl(lead);
+        if (tel) call.href = tel; else call.removeAttribute('href');
+        call.classList.toggle('disabled', !tel);
+
+        const current = STAGES.indexOf(lead.status);
+        $('detailStages').innerHTML = STAGES.map((k, i) =>
+          `<button type="button" data-stage="${k}" style="--c:${stageColor(k)}" class="${i === current ? 'current' : i < current ? 'done' : ''}" aria-pressed="${i === current}"><i></i><span>${STATUS_CONFIG[k].short}</span></button>`).join('');
+        $('btnDiscard').textContent = lead.status === 'DESCARTADO' ? 'Reativar imóvel' : 'Descartar imóvel';
+        $('followCustom').value = lead.followUp || '';
+
+        const wa = $('detailWhatsappBtn');
+        const url = lead.isSeed ? null : buildWhatsAppUrl(lead);
+        if (url) {
+          wa.href = url;
+          wa.classList.remove('disabled');
+          wa.removeAttribute('aria-disabled');
+          wa.removeAttribute('tabindex');
+        } else {
+          wa.removeAttribute('href');
+          wa.classList.add('disabled');
+          wa.setAttribute('aria-disabled', 'true');
+          wa.tabIndex = -1;
+        }
+
+        $('detailPrice').textContent = lead.price ? `R$ ${lead.price}` : 'A consultar';
+        const areaParts = [
+          lead.area ? `Terreno ${lead.area} m²` : '',
+          lead.builtArea ? `Construída ${lead.builtArea} m²` : ''
+        ].filter(Boolean);
+        $('detailArea').textContent = areaParts.join(', ') || '-';
+        const specsArr = [
+          lead.bedrooms ? `${lead.bedrooms} qts` : '',
+          lead.suites ? `${lead.suites} suítes` : '',
+          lead.bathrooms ? `${lead.bathrooms} banh.` : '',
+          lead.parking ? `${lead.parking} vagas` : ''
+        ].filter(Boolean);
+        $('detailSpecs').textContent = specsArr.join(', ') || '-';
+
+        // Rota pelo Waze, só para visitas agendadas com endereço ou bairro
+        const showRoute = lead.status === 'VISITA_AGENDADA' && !!(lead.address || lead.neighborhood);
+        $('detailRoute').classList.toggle('hidden', !showRoute);
+        if (showRoute) {
+          $('btnRouteWaze').href = wazeUrl(lead);
+        }
+
+        const extra = [];
+        const addExtra = (label, value) => {
+          if (value) extra.push(`<div class="metric-box"><span>${label}</span><div>${escapeHtml(value)}</div></div>`);
+        };
+        if (lead.propertyType === 'Apartamento') {
+          addExtra('Bloco', lead.aptBlock);
+          addExtra('Andar', lead.aptFloor);
+          addExtra('Apartamento', lead.aptUnit);
+        }
+        if (lead.inCondo) {
+          addExtra('Condomínio', lead.condoName);
+          addExtra('Valor do condomínio', lead.condoFee ? `R$ ${lead.condoFee}` : '');
+        }
+        if (lead.visitDate) {
+          addExtra('Visita', `${formatBR(lead.visitDate)}${lead.visitTime ? ' às ' + lead.visitTime : ''}`);
+          if (lead.status === 'VISITA_AGENDADA') {
+            addExtra('Google Agenda', lead.calendarEventId ? 'Enviada' : 'Pendente (envie pela Agenda)');
+          }
+        }
+        addExtra('Valor do IPTU', lead.iptu ? `R$ ${lead.iptu}` : '');
+        addExtra('Inscrição municipal', lead.registration);
+        const extraEl = $('detailExtra');
+        extraEl.innerHTML = extra.join('');
+        extraEl.classList.toggle('hidden', extra.length === 0);
+        $('detailPurpose').textContent = lead.purpose;
+        $('detailFollow').textContent = lead.followUp
+          ? formatBR(lead.followUp) + (lead.followUpTime ? ' às ' + lead.followUpTime : '')
+          : '-';
+        $('detailNotes').textContent = lead.notes || 'Nenhuma observação cadastrada.';
+
+        $('detailBadges').innerHTML =
+          (lead.authorized ? '<span class="badge ok">Autorização / LGPD OK</span>' : '') +
+          (lead.hasPhotos ? '<span class="badge">Fotos tiradas</span>' : '');
+
+        renderLogs(lead);
+      }
+
+      function openDetailModal(id) {
+        const lead = leads.find(l => l.id === id);
+        if (!lead) return;
+        activeDetailId = id;
+        renderDetail(lead);
+        openModal('detailModal');
+      }
+
+      function renderLogs(lead) {
+        const list = $('detailLogsList');
+        const logs = lead.logs || [];
+        if (logs.length === 0) {
+          list.innerHTML = '<li class="field-hint">Nenhum registro no histórico ainda.</li>';
+          return;
+        }
+        list.innerHTML = logs.map(item => `
+          <li class="log-item"><span class="log-date">${escapeHtml(item.date)}</span><span>${escapeHtml(item.text)}</span></li>`).join('');
+      }
+
+      function addLogEntry() {
+        const input = $('newLogInput');
+        const text = input.value.trim();
+        if (!text || !activeDetailId) return;
+        const lead = leads.find(l => l.id === activeDetailId);
+        if (!lead) return;
+        lead.logs.unshift({ date: getNowFormatted(), text: text.slice(0, 500) });
+        lead.isSeed = false;
+        saveLeads();
+        renderLogs(lead);
+        input.value = '';
+        showToast('Anotação registrada!');
+      }
+
+      $('btnAddLog').addEventListener('click', addLogEntry);
+      $('newLogInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); addLogEntry(); }
+      });
+
+      function setFollow(id, iso, logText, message) {
+        changeLead(id, (lead) => {
+          lead.followUp = iso;
+          if (!iso) lead.followUpTime = '';
+          lead.logs.unshift({ date: getNowFormatted(), text: logText });
+        }, message);
+      }
+
+      function scheduleFollow(id, iso) {
+        if (!iso) setFollow(id, '', 'Retorno removido.', 'Retorno removido');
+        else setFollow(id, iso, `Retorno agendado para ${formatBR(iso)}.`, `Retorno em ${formatBR(iso)}`);
+      }
+
+      document.querySelectorAll('.follow-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const days = btn.dataset.days;
+          scheduleFollow(activeDetailId, days === '' ? '' : addDaysISO(Number(days)));
+        });
+      });
+      $('followCustom').addEventListener('change', (e) => {
+        if (ISO_RE.test(e.target.value)) scheduleFollow(activeDetailId, e.target.value);
+      });
+
+      $('detailStages').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-stage]');
+        if (b) setStatus(activeDetailId, b.dataset.stage);
+      });
+      $('btnDiscard').addEventListener('click', () => {
+        const lead = leads.find(l => l.id === activeDetailId);
+        if (lead) setStatus(lead.id, lead.status === 'DESCARTADO' ? 'IDENTIFICADO' : 'DESCARTADO');
+      });
+      $('btnCopyPhone').addEventListener('click', () => {
+        const text = $('detailPhoneText').textContent;
+        const no = () => showToast('Não foi possível copiar.');
+        if (!navigator.clipboard) { no(); return; }
+        navigator.clipboard.writeText(text).then(() => showToast('Telefone copiado.'), no);
+      });
+
+      $('todayContainer').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-task]');
+        if (!b) return;
+        if (b.dataset.task === 'done') setFollow(b.dataset.id, '', 'Retorno feito.', 'Retorno concluído');
+        else scheduleFollow(b.dataset.id, addDaysISO(1));
+      });
+
+      $('btnEditFromDetail').addEventListener('click', () => {
+        const lead = leads.find(l => l.id === activeDetailId);
+        closeModal('detailModal');
+        if (lead) openFormModal(lead);
+      });
+
+      $('btnDeleteLead').addEventListener('click', () => {
+        if (!activeDetailId) return;
+        const idToDelete = activeDetailId;
+        openConfirm(
+          'Excluir Captação',
+          'Deseja remover este imóvel da sua carteira?',
+          () => {
+            const index = leads.findIndex(l => l.id === idToDelete);
+            const removed = leads[index];
+            leads = leads.filter(l => l.id !== idToDelete);
+            activeDetailId = null;
+            saveLeads();
+            closeModal('detailModal');
+            renderApp();
+            showToast('Captação removida.', 'Desfazer', () => {
+              if (!removed || leads.some(l => l.id === idToDelete)) return;
+              leads.splice(Math.min(index, leads.length), 0, removed);
+              saveLeads();
+              renderApp();
+              showToast('Captação recuperada.');
+            });
+          },
+          { okLabel: 'Excluir' }
+        );
+      });
+
+      /* ---------- Exportações ---------- */
+      function csvCell(v) {
+        let s = String(v === null || v === undefined ? '' : v).replace(/\r?\n|\r/g, ' ');
+        if (/^[=+\-@\t]/.test(s)) s = "'" + s; // evita execução de fórmulas no Excel
+        return `"${s.replace(/"/g, '""')}"`;
+      }
+
+      function downloadBlob(content, mime, filename) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function exportToCSV() {
+        if (leads.length === 0) { showToast('Não há dados para exportar.'); return; }
+        const headers = [
+          'Tipo', 'Finalidade', 'Bairro', 'Endereco', 'Proprietario', 'Telefone', 'Origem', 'Status',
+          'Retornar em', 'Horario do retorno', 'Valor (R$)', 'Terreno (m2)', 'Construida (m2)', 'Quartos', 'Suites', 'Banheiros', 'Vagas',
+          'Inscricao municipal', 'IPTU (R$)', 'Em condominio', 'Condominio', 'Valor condominio (R$)',
+          'Bloco', 'Andar', 'Apartamento', 'Data da visita', 'Horario da visita',
+          'Autorizacao OK', 'Fotos OK', 'Observacoes', 'Criado em'
+        ];
+        const rows = leads.map(l => [
+          l.propertyType, l.purpose, l.neighborhood, l.address, l.ownerName, l.phone, l.source,
+          STATUS_CONFIG[l.status].label, formatBR(l.followUp), l.followUpTime,
+          digitsOnly(l.price), l.area, l.builtArea, l.bedrooms, l.suites, l.bathrooms, l.parking,
+          l.registration, digitsOnly(l.iptu), l.inCondo ? 'Sim' : 'Não', l.condoName, digitsOnly(l.condoFee),
+          l.aptBlock, l.aptFloor, l.aptUnit, formatBR(l.visitDate), l.visitTime,
+          l.authorized ? 'Sim' : 'Não', l.hasPhotos ? 'Sim' : 'Não', l.notes,
+          formatStamp(new Date(l.createdAt))
+        ]);
+        const csv = '﻿' + [headers, ...rows].map(r => r.map(csvCell).join(';')).join('\r\n');
+        downloadBlob(csv, 'text/csv;charset=utf-8;', `captacao_imoveis_${todayISO()}.csv`);
+        showToast('Planilha CSV baixada!');
+      }
+
+      function exportToJSON() {
+        downloadBlob(JSON.stringify(leads, null, 2), 'application/json', `backup_captacao_${todayISO()}.json`);
+        store.set(BACKUP_KEY, String(Date.now()));
+        refreshBackupInfo();
+        updateBackupBanner();
+        showToast('Backup JSON baixado!');
+      }
+
+      function refreshBackupInfo() {
+        const ts = lastBackupTs();
+        $('backupLastInfo').textContent = ts
+          ? `Último backup: ${formatStamp(new Date(ts))}`
+          : 'Você ainda não fez nenhum backup neste aparelho.';
+      }
+
+      /* ---------- Restauração ---------- */
+      function handleImportFile(file) {
+        if (file.size > 5 * 1024 * 1024) { showToast('Arquivo muito grande para ser um backup.'); return; }
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          let parsed;
+          try { parsed = JSON.parse(ev.target.result); } catch (err) { parsed = null; }
+          if (!Array.isArray(parsed)) { showToast('Erro: arquivo de backup inválido.'); return; }
+
+          const used = new Set();
+          const clean = parsed.map(r => sanitizeLead(r, used, {})).filter(Boolean);
+          const ignored = parsed.length - clean.length;
+          if (clean.length === 0) { showToast('Erro: nenhum registro válido no arquivo.'); return; }
+
+          const snapshot = () => store.set(BEFORE_RESTORE_KEY, JSON.stringify(leads));
+          const finish = (msg) => {
+            saveLeads();
+            closeModal('backupModal');
+            renderApp();
+            showToast(msg);
+          };
+
+          openConfirm(
+            'Restaurar backup',
+            `O arquivo tem ${clean.length} captação(ões)${ignored ? ` (${ignored} inválida(s) ignorada(s))` : ''}. Você tem ${leads.length} na carteira agora. Deseja substituir tudo ou mesclar?`,
+            () => {
+              snapshot();
+              leads = clean;
+              finish('Backup restaurado (carteira substituída).');
+            },
+            {
+              okLabel: 'Substituir tudo',
+              altLabel: 'Mesclar',
+              onAlt: () => {
+                snapshot();
+                const existing = new Set(leads.map(l => l.id));
+                const toAdd = clean.filter(l => !existing.has(l.id));
+                leads = [...toAdd, ...leads];
+                finish(`${toAdd.length} captação(ões) adicionada(s).`);
+              }
+            }
+          );
+        };
+        reader.onerror = () => showToast('Erro ao ler o arquivo.');
+        reader.readAsText(file);
+      }
+
+      $('importJsonInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) handleImportFile(file);
+        e.target.value = '';
+      });
+
+      /* ---------- Eventos globais ---------- */
+      document.addEventListener('click', (e) => {
+        if (e.target.classList && e.target.classList.contains('modal-backdrop')) {
+          const id = e.target.id;
+          if (id === 'formModal') requestCloseForm();
+          else if (id === 'confirmModal') $('btnConfirmCancel').click();
+          else closeModal(id);
+          return;
+        }
+        if (e.target.closest('select, a, button, input, textarea, label')) return;
+        const trigger = e.target.closest('.card-body-trigger');
+        if (trigger) openDetailModal(trigger.dataset.id);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if ($('navTools').classList.contains('open')) toggleMore(false);
+          else closeTopModal();
+          return;
+        }
+        const top = topModal();
+        if (e.key === 'Tab' && top) {
+          const f = Array.from(top.querySelectorAll('button, a[href], input:not([type="hidden"]), select, textarea, summary'))
+            .filter(n => !n.disabled && n.getClientRects().length);
+          if (!f.length) return;
+          const first = f[0], last = f[f.length - 1];
+          if (e.shiftKey && (document.activeElement === first || !top.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && (document.activeElement === last || !top.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
+          return;
+        }
+        if (!top && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest('input, textarea, select')) {
+          if (e.key === 'n' || e.key === 'N') { e.preventDefault(); openFormModal(); return; }
+          if (e.key === '/') { e.preventDefault(); if (currentView === 'TODAY') setView('CARDS'); $('searchInput').focus(); return; }
+        }
+        if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('card-body-trigger')) {
+          e.preventDefault();
+          openDetailModal(e.target.dataset.id);
+        }
+      });
+
+      document.addEventListener('change', (e) => {
+        if (e.target.classList.contains('quick-status-select')) setStatus(e.target.dataset.id, e.target.value);
+      });
+
+      document.querySelectorAll('.kpi-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterKpi = btn.dataset.kpi;
+          filterStatus = '';
+          $('filterStatus').value = '';
+          renderApp();
+        });
+      });
+
+      $('funnelBar').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-stage]');
+        if (!b) return;
+        filterStatus = filterStatus === b.dataset.stage ? '' : b.dataset.stage;
+        filterKpi = 'ALL';
+        $('filterStatus').value = filterStatus;
+        renderApp();
+      });
+
+      const searchInput = $('searchInput');
+      const btnClearSearch = $('btnClearSearch');
+
+      searchInput.addEventListener('input', (e) => {
+        filterSearch = e.target.value.trim();
+        btnClearSearch.classList.toggle('hidden', !filterSearch);
+        renderApp();
+      });
+
+      btnClearSearch.addEventListener('click', () => {
+        searchInput.value = '';
+        filterSearch = '';
+        btnClearSearch.classList.add('hidden');
+        renderApp();
+        searchInput.focus();
+      });
+
+      $('filterNeighborhood').addEventListener('change', (e) => { filterNeighborhood = e.target.value; renderApp(); });
+      $('filterStatus').addEventListener('change', (e) => { filterStatus = e.target.value; renderApp(); });
+      $('filterFollow').addEventListener('change', (e) => { filterFollow = e.target.value; renderApp(); });
+
+      $('btnOverdue').addEventListener('click', () => {
+        filterFollow = 'OVERDUE';
+        $('filterFollow').value = 'OVERDUE';
+        renderApp();
+      });
+
+      document.querySelectorAll('.type-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          filterType = chip.dataset.type;
+          document.querySelectorAll('.type-chip').forEach(c => c.classList.toggle('active', c.dataset.type === filterType));
+          renderApp();
+        });
+      });
+
+      $('btnResetFilters').addEventListener('click', () => {
+        filterKpi = 'ALL';
+        filterSearch = '';
+        filterNeighborhood = '';
+        filterStatus = '';
+        filterType = '';
+        filterFollow = '';
+        searchInput.value = '';
+        btnClearSearch.classList.add('hidden');
+        $('filterNeighborhood').value = '';
+        $('filterStatus').value = '';
+        $('filterFollow').value = '';
+        document.querySelectorAll('.type-chip').forEach(c => c.classList.toggle('active', c.dataset.type === ''));
+        sortBy = '';
+        $('sortBy').value = '';
+        renderApp();
+      });
+
+      function setView(view) {
+        currentView = view;
+        [['btnViewCards', 'CARDS'], ['btnViewKanban', 'KANBAN'], ['btnViewToday', 'TODAY']].forEach(([id, v]) => {
+          $(id).classList.toggle('active', v === view);
+          if (v === view) $(id).setAttribute('aria-current', 'page'); else $(id).removeAttribute('aria-current');
+        });
+        toggleMore(false);
+        renderApp();
+        window.scrollTo(0, 0);
+      }
+      $('btnViewCards').addEventListener('click', () => setView('CARDS'));
+      $('btnViewKanban').addEventListener('click', () => setView('KANBAN'));
+      $('btnViewToday').addEventListener('click', () => setView('TODAY'));
+
+      function toggleMore(open) {
+        $('navTools').classList.toggle('open', open);
+        $('navScrim').classList.toggle('hidden', !open);
+        $('btnMore').setAttribute('aria-expanded', open);
+      }
+      $('btnMore').addEventListener('click', () => toggleMore(!$('navTools').classList.contains('open')));
+      $('navScrim').addEventListener('click', () => toggleMore(false));
+      $('navTools').addEventListener('click', (e) => { if (e.target.closest('.tool')) toggleMore(false); });
+      $('topSync').addEventListener('click', () => $('btnSync').click());
+
+      $('btnFilters').addEventListener('click', () => {
+        const open = $('filterPanel').classList.toggle('open');
+        $('btnFilters').setAttribute('aria-expanded', open);
+      });
+      $('sortBy').addEventListener('change', (e) => { sortBy = e.target.value; renderApp(); });
+      $('stageTabs').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-tab]');
+        if (!b) return;
+        const col = document.querySelector(`[data-col="${b.dataset.tab}"]`);
+        const board = $('kanbanBoard');
+        if (col) board.scrollTo({ left: col.offsetLeft - board.firstElementChild.offsetLeft, behavior: 'smooth' });
+      });
+
+      // Arrastar entre as etapas (computador)
+      let dragId = null;
+      const boardEl = $('kanbanBoard');
+      const clearDrop = () => boardEl.querySelectorAll('.col.drop').forEach(c => c.classList.remove('drop'));
+      boardEl.addEventListener('dragstart', (e) => {
+        const card = e.target.closest('.mini');
+        if (!card) return;
+        dragId = card.dataset.id;
+        card.classList.add('dragging');
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', dragId);
+      });
+      boardEl.addEventListener('dragend', (e) => {
+        const card = e.target.closest('.mini');
+        if (card) card.classList.remove('dragging');
+        dragId = null;
+        clearDrop();
+      });
+      boardEl.addEventListener('dragover', (e) => {
+        const col = e.target.closest('.col');
+        if (!col || !dragId) return;
+        e.preventDefault();
+        if (!col.classList.contains('drop')) { clearDrop(); col.classList.add('drop'); }
+      });
+      boardEl.addEventListener('drop', (e) => {
+        const col = e.target.closest('.col');
+        if (!col || !dragId) return;
+        e.preventDefault();
+        const id = dragId;
+        dragId = null;
+        clearDrop();
+        setStatus(id, col.dataset.col);
+      });
+
+      // Instalar como aplicativo (quando o navegador permite)
+      let installEvent = null;
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        installEvent = e;
+        $('btnInstall').classList.remove('hidden');
+      });
+      $('btnInstall').addEventListener('click', () => {
+        if (!installEvent) return;
+        installEvent.prompt();
+        installEvent = null;
+        $('btnInstall').classList.add('hidden');
+      });
+
+      // Ao voltar para o app em outro dia, atualiza datas e atrasos
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) renderApp(); });
+
+      $('btnNewLeadHeader').addEventListener('click', () => openFormModal());
+      $('btnFloatingAdd').addEventListener('click', () => openFormModal());
+      $('btnEmptyAdd').addEventListener('click', () => openFormModal());
+
+      $('btnCloseFormModal').addEventListener('click', requestCloseForm);
+      $('btnCancelForm').addEventListener('click', requestCloseForm);
+      $('btnCloseDetailModal').addEventListener('click', () => closeModal('detailModal'));
+
+      $('btnExportCSV').addEventListener('click', exportToCSV);
+      function openBackupModal() {
+        refreshBackupInfo();
+        openModal('backupModal');
+        document.dispatchEvent(new CustomEvent('captacao:backup-open'));
+      }
+      $('btnOpenBackup').addEventListener('click', openBackupModal);
+      $('btnCloseBackupModal').addEventListener('click', () => closeModal('backupModal'));
+      $('btnExportJSON').addEventListener('click', exportToJSON);
+
+      $('btnBannerBackup').addEventListener('click', openBackupModal);
+      $('btnBannerSnooze').addEventListener('click', () => {
+        store.set(SNOOZE_KEY, String(Date.now() + 86400000));
+        updateBackupBanner();
+      });
+
+      $('btnClearSeed').addEventListener('click', () => {
+        openConfirm(
+          'Limpar Exemplos Iniciais',
+          'Deseja remover os imóveis de exemplo para deixar sua carteira limpa?',
+          () => {
+            leads = leads.filter(l => !l.isSeed);
+            saveLeads();
+            renderApp();
+            showToast('Exemplos removidos! Carteira pronta.');
+          },
+          { okLabel: 'Remover exemplos' }
+        );
+      });
+
+      $('btnConfirmCancel').addEventListener('click', () => {
+        confirmCallbacks = { ok: null, alt: null };
+        closeModal('confirmModal');
+      });
+
+      $('btnConfirmOk').addEventListener('click', () => {
+        const cb = confirmCallbacks.ok;
+        confirmCallbacks = { ok: null, alt: null };
+        closeModal('confirmModal');
+        if (typeof cb === 'function') cb();
+      });
+
+      $('btnConfirmAlt').addEventListener('click', () => {
+        const cb = confirmCallbacks.alt;
+        confirmCallbacks = { ok: null, alt: null };
+        closeModal('confirmModal');
+        if (typeof cb === 'function') cb();
+      });
+
+      /* ---------- Inicialização ---------- */
+      function init() {
+        initTheme();
+        $('waPathDetail').setAttribute('d', WA_PATH);
+        const storageOk = store.set('captacao_teste_escrita', '1');
+        if (storageOk) {
+          try { localStorage.removeItem('captacao_teste_escrita'); } catch (e) { /* ignora */ }
+          if (store.get(FIRSTUSE_KEY) === null) store.set(FIRSTUSE_KEY, String(Date.now()));
+          try {
+            if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+          } catch (e) { /* ignora */ }
+        }
+        loadLeads();
+        initSyncState();
+        renderApp();
+        if (!storageOk) {
+          showToast('Atenção: este navegador não permite salvar dados. Baixe backups com frequência.');
+        } else if (startupNotice) {
+          showToast(startupNotice);
+        }
+        // Atalho do ícone instalado ("Nova captação")
+        if (location.hash === '#nova') {
+          history.replaceState(null, '', location.pathname);
+          openFormModal();
+        }
+      }
+
+      /* ---------- Ponte com a sincronização (sync.js) ---------- */
+      window.CaptacaoApp = {
+        getLeads: () => leads,
+        getTombstones: () => tombstones,
+        confirm: openConfirm,
+        toast: showToast,
+        setSyncUi(label, title) {
+          const state = label === 'Sincronizado' ? 'ok' : /Erro|permiss/.test(label) ? 'error' : /…/.test(label) ? 'busy' : 'off';
+          [['btnSync', 'syncLabel'], ['topSync', 'topSyncLabel']].forEach(([b, t]) => {
+            $(b).classList.remove('hidden');
+            $(b).dataset.state = state;
+            $(t).textContent = label;
+            if (title) $(b).title = title;
+          });
+        },
+        // Guarda o vínculo com o evento do Google Agenda (usado pelo módulo de sincronização)
+        setCalendarInfo(id, kind, eventId, key) {
+          const lead = leads.find(l => l.id === id);
+          if (!lead) return;
+          if (kind === 'follow') {
+            lead.followEventId = eventId;
+            lead.followKey = key;
+          } else {
+            lead.calendarEventId = eventId;
+            lead.calendarKey = key;
+          }
+          saveLeads();
+          renderApp();
+        },
+        replaceAll(list) {
+          const used = new Set();
+          const clean = (Array.isArray(list) ? list : []).map(r => sanitizeLead(r, used, {})).filter(Boolean);
+          if (!clean.length) return 0;
+          store.set(BEFORE_RESTORE_KEY, JSON.stringify(leads));
+          leads = clean;
+          saveLeads();
+          renderApp();
+          return clean.length;
+        },
+        applyRemote(docs) {
+          let changed = false;
+          const hasRemote = docs.some(d => !d.deleted);
+          docs.forEach(d => {
+            if (!d || typeof d.id !== 'string' || !/^[A-Za-z0-9_-]+$/.test(d.id)) return;
+            const ts = Number.isFinite(d.updatedAt) ? d.updatedAt : 0;
+            const idx = leads.findIndex(l => l.id === d.id);
+            const local = idx === -1 ? null : leads[idx];
+            if (d.deleted) {
+              if (local && !(local.updatedAt > ts)) {
+                leads.splice(idx, 1);
+                lastJson.delete(d.id);
+                changed = true;
+              }
+              if (!local || !(local.updatedAt > ts)) tombstones[d.id] = ts;
+              return;
+            }
+            if (!local || ts > local.updatedAt) {
+              const clean = sanitizeLead(Object.assign({}, d, { isSeed: false }), new Set(), {});
+              clean.id = d.id;
+              clean.updatedAt = ts;
+              if (local) leads[idx] = clean; else leads.unshift(clean);
+              lastJson.set(clean.id, leadSig(clean));
+              delete tombstones[clean.id];
+              changed = true;
+            }
+          });
+          if (hasRemote && leads.some(l => l.isSeed)) {
+            leads = leads.filter(l => !l.isSeed);
+            changed = true;
+          }
+          if (changed) {
+            store.set(TOMB_KEY, JSON.stringify(tombstones));
+            store.set(STORAGE_KEY, JSON.stringify(leads));
+            renderApp();
+          }
+          return changed;
+        }
+      };
+
+      init();
+    })();
+  </script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js').catch(function () {});
+      });
+    }
+  </script>
+  <script src="sync.js" defer></script>
+</body>
+</html>
