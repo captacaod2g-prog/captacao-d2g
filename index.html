@@ -49,8 +49,7 @@
       --info-soft: #e8f1fa;
       --st-IDENTIFICADO: #a9a9a6;
       --st-CONTATO_INICIADO: #636363;
-      --st-VISITA_AGENDADA: #f2a65e;
-      --st-NEGOCIACAO: #dd6600;
+      --st-VISITA_AGENDADA: #dd6600;
       --st-CAPTADO: #1f7a47;
       --st-DESCARTADO: #b3261e;
       --shadow: 0 1px 2px rgba(34,34,34,.06);
@@ -341,7 +340,7 @@
     .copy-btn { width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; border-radius: 9px; color: var(--ink-3); }
     .detail-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .detail-actions > * { flex: 1 1 auto; }
-    .stages { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 3px; }
+    .stages { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 3px; }
     .stages button { display: flex; flex-direction: column; gap: 6px; align-items: stretch; font-size: .72rem; font-weight: 600; color: var(--ink-3); text-align: center; line-height: 1.2; min-height: 48px; overflow-wrap: anywhere; }
     .stages button i { height: 9px; background: var(--muted); border-radius: 3px; transition: background .25s; }
     .stages button.done i { background: var(--brand-line); }
@@ -455,7 +454,7 @@
     <div class="kpis">
       <button data-kpi="ALL" class="kpi-card kpi active" type="button"><strong id="kpiTotal">0</strong><span>Na carteira</span></button>
       <button data-kpi="WAITING" class="kpi-card kpi" type="button"><strong id="kpiWaiting">0</strong><span>Aguardando</span></button>
-      <button data-kpi="NEGOTIATING" class="kpi-card kpi" type="button"><strong id="kpiNegotiating">0</strong><span>Visita e negociação</span></button>
+      <button data-kpi="NEGOTIATING" class="kpi-card kpi" type="button"><strong id="kpiNegotiating">0</strong><span>Com visita</span></button>
       <button data-kpi="CAPTURED" class="kpi-card kpi" type="button"><strong id="kpiCaptured">0</strong><span>Captados</span></button>
     </div>
   </section>
@@ -470,7 +469,7 @@
     </div>
     <div id="filterPanel" class="filters">
       <select id="filterNeighborhood" class="filter-select" aria-label="Filtrar por bairro"><option value="">Todos os bairros</option></select>
-      <select id="filterStatus" class="filter-select" aria-label="Filtrar por etapa"><option value="">Todas as etapas</option><option value="IDENTIFICADO">Identificado</option><option value="CONTATO_INICIADO">Contato feito</option><option value="VISITA_AGENDADA">Visita agendada</option><option value="NEGOCIACAO">Negociação</option><option value="CAPTADO">Captado</option><option value="DESCARTADO">Descartado</option></select>
+      <select id="filterStatus" class="filter-select" aria-label="Filtrar por etapa"><option value="">Todas as etapas</option><option value="IDENTIFICADO">Identificado</option><option value="CONTATO_INICIADO">Contato feito</option><option value="VISITA_AGENDADA">Visita agendada</option><option value="CAPTADO">Captado</option><option value="DESCARTADO">Descartado</option></select>
       <select id="filterFollow" class="filter-select" aria-label="Filtrar por retorno"><option value="">Todos os retornos</option><option value="OVERDUE">Retornos atrasados</option><option value="TODAY">Retornar hoje</option><option value="WEEK">Próximos 7 dias</option><option value="NONE">Sem data de retorno</option></select>
       <select id="sortBy" class="filter-select" aria-label="Ordenar"><option value="">Mais recentes</option><option value="follow">Retorno mais próximo</option><option value="priceDesc">Maior valor</option><option value="priceAsc">Menor valor</option><option value="bairro">Bairro de A a Z</option></select>
     </div>
@@ -534,7 +533,7 @@
           <div class=""><label for="fieldPrice" class="form-label">Valor pedido (R$)</label><input id="fieldPrice" class="form-input" type="text" inputmode="numeric" autocomplete="off" placeholder="450.000" /></div>
           <div><label for="fieldPurpose" class="form-label">Finalidade</label><select id="fieldPurpose" class="form-select"><option value="Venda">Venda</option><option value="Locação">Locação</option><option value="Ambos">Venda e locação</option></select></div>
           <div><label for="fieldSource" class="form-label">Origem</label><select id="fieldSource" class="form-select"><option value="Placa na rua">Placa na rua</option><option value="OLX / Portal">OLX / Portal</option><option value="Indicação">Indicação</option><option value="Porteiro / Vizinho">Porteiro / Vizinho</option><option value="Outro">Outro</option></select></div>
-          <div><label for="fieldStatus" class="form-label">Etapa</label><select id="fieldStatus" class="form-select"><option value="IDENTIFICADO">Identificado</option><option value="CONTATO_INICIADO">Contato feito</option><option value="VISITA_AGENDADA">Visita agendada</option><option value="NEGOCIACAO">Negociação</option><option value="CAPTADO">Captado</option><option value="DESCARTADO">Descartado</option></select></div>
+          <div><label for="fieldStatus" class="form-label">Etapa</label><select id="fieldStatus" class="form-select"><option value="IDENTIFICADO">Identificado</option><option value="CONTATO_INICIADO">Contato feito</option><option value="VISITA_AGENDADA">Visita agendada</option><option value="CAPTADO">Captado</option><option value="DESCARTADO">Descartado</option></select></div>
         </div>
         <div id="visitBox" class="box hidden">
           <div class="grid-2"><div class=""><label for="fieldVisitDate" class="form-label">Data da visita *</label><input id="fieldVisitDate" class="form-input" type="date" /></div><div class=""><label for="fieldVisitTime" class="form-label">Horário</label><input id="fieldVisitTime" class="form-input" type="time" /></div></div>
@@ -647,9 +646,8 @@
         IDENTIFICADO: { label: '1. Identificado', short: 'Identificado', group: 'WAITING' },
         CONTATO_INICIADO: { label: '2. Contato Iniciado', short: 'Contato feito', group: 'WAITING' },
         VISITA_AGENDADA: { label: '3. Visita Agendada', short: 'Visita agendada', group: 'NEGOTIATING' },
-        NEGOCIACAO: { label: '4. Autorização / Negociação', short: 'Negociação', group: 'NEGOTIATING' },
-        CAPTADO: { label: '5. Captado (Autorizado)', short: 'Captado', group: 'CAPTURED' },
-        DESCARTADO: { label: '6. Descartado', short: 'Descartado', group: 'DISCARDED' }
+        CAPTADO: { label: '4. Captado (Autorizado)', short: 'Captado', group: 'CAPTURED' },
+        DESCARTADO: { label: '5. Descartado', short: 'Descartado', group: 'DISCARDED' }
       };
       const CLOSED_STATUSES = new Set(['CAPTADO', 'DESCARTADO']);
       const PROPERTY_TYPES = ['Casa', 'Apartamento', 'Terreno / Lote', 'Área', 'Comercial / Salão'];
@@ -870,7 +868,9 @@
           ownerName: str(raw.ownerName, 100),
           phone: str(raw.phone, 30),
           source: str(raw.source, 40) || 'Outro',
-          status: isStatus(raw.status) ? raw.status : 'IDENTIFICADO',
+          status: isStatus(raw.status) ? raw.status
+            : raw.status === 'NEGOCIACAO' ? (raw.visitDate ? 'VISITA_AGENDADA' : 'CONTATO_INICIADO')
+            : 'IDENTIFICADO',
           price: str(raw.price, 20),
           area: str(raw.area, 12),
           bedrooms: str(raw.bedrooms, 4),
@@ -949,7 +949,7 @@
           {
             id: 'seed-5', isSeed: true, propertyType: 'Apartamento', purpose: 'Venda', neighborhood: 'Centro',
             address: 'Rua Exemplo, Ed. Solar', ownerName: 'Fernanda Lima', phone: '(19) 90000-0005',
-            source: 'Porteiro / Vizinho', status: 'NEGOCIACAO', price: '395.000', area: '88', bedrooms: '3', suites: '1', parking: '1',
+            source: 'Porteiro / Vizinho', status: 'CONTATO_INICIADO', price: '395.000', area: '88', bedrooms: '3', suites: '1', parking: '1',
             authorized: false, hasPhotos: true, followUp: addDaysISO(1),
             notes: 'Exemplo: apartamento reformado, 4º andar com elevador.',
             logs: [{ date: daysAgoStamp(0, '14:10'), text: 'Proprietária vai assinar a autorização digital hoje à noite.' }],
