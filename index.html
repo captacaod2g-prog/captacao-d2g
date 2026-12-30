@@ -400,6 +400,20 @@
       .summary { padding: 20px 22px; }
       .toast-box { bottom: 24px; left: calc(50% + var(--nav-w) / 2); }
     }
+    @keyframes moveu { 0% { transform: scale(.96); box-shadow: 0 0 0 4px var(--brand); } }
+    .lead-card.moveu, .mini.moveu { animation: moveu .7s ease-out; }
+    @media (max-width: 639px) {
+      #seedBanner { flex-wrap: nowrap; padding: 8px 12px; }
+      #seedBanner .banner-text { flex: 1 1 0; align-items: center; }
+      #seedBanner button { flex: none; }
+      .so-largo { display: none; }
+      .summary { padding: 10px 12px; }
+      .summary.sem-valor .summary-top { display: none; }
+      .summary-value { font-size: 1.5rem; }
+      .funnel { height: 8px; margin: 8px 0 6px; }
+      .summary.sem-valor .funnel { margin-top: 0; }
+      .kpi { padding: 4px 8px; }
+    }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
     @media print { .nav, .topbar, .toolbar, .toast-box { display: none !important; } body { padding: 0; } }
   </style>
@@ -441,7 +455,7 @@
     <div class="banner-actions"><button id="btnBannerBackup" type="button">Fazer backup</button><button id="btnBannerSnooze" type="button">Lembrar amanhã</button></div>
   </div>
   <div id="seedBanner" class="banner hidden">
-    <div class="banner-text"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg><span>Estes são <strong>exemplos</strong> com telefones fictícios, para você testar.</span></div>
+    <div class="banner-text"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg><span>Estes são <strong>exemplos</strong> <span class="so-largo">com telefones fictícios, para você testar.</span></span></div>
     <button id="btnClearSeed" type="button">Limpar exemplos</button>
   </div>
 
@@ -1357,6 +1371,7 @@
         const captured = leads.filter(l => l.status === 'CAPTADO' && !l.isSeed);
         const capturedValue = captured.reduce((sum, l) => sum + parseMoney(l.price), 0);
         const capturedNoValue = captured.filter(l => !parseMoney(l.price)).length;
+        $('summary').classList.toggle('sem-valor', !capturedValue);
         $('valueCaptured').textContent = formatMoneyBR(capturedValue);
         $('valueCapturedSub').textContent =
           `${captured.length} ${captured.length === 1 ? 'imóvel captado' : 'imóveis captados'}` +
@@ -1545,6 +1560,8 @@
           l.status = status;
           l.logs.unshift({ date: getNowFormatted(), text: `Etapa alterada para: ${STATUS_CONFIG[status].short}` });
         }, message);
+        // destaca o imóvel que acabou de mudar de etapa
+        document.querySelectorAll(`[data-id="${CSS.escape(id)}"]`).forEach(el => el.closest('.lead-card, .mini')?.classList.add('moveu'));
       }
 
       function wazeUrl(lead) {
