@@ -559,12 +559,12 @@
       <div id="condoBox" class="box hidden">
         <div id="condoCheckRow" class="checks-row hidden"><label class="check-pill"><input id="fieldInCondo" type="checkbox" /><span>Casa em condomínio</span></label></div>
         <div id="aptFields" class="grid-3 hidden"><div class=""><label for="fieldAptBlock" class="form-label">Bloco</label><input id="fieldAptBlock" class="form-input" type="text" maxlength="20" autocomplete="off" /></div><div class=""><label for="fieldAptFloor" class="form-label">Andar</label><input id="fieldAptFloor" class="form-input" type="text" maxlength="10" autocomplete="off" /></div><div class=""><label for="fieldAptUnit" class="form-label">Apto</label><input id="fieldAptUnit" class="form-input" type="text" maxlength="20" autocomplete="off" /></div></div>
-        <div id="condoFields" class="grid-2 stack hidden"><div class=""><label for="fieldCondoName" class="form-label">Nome do condomínio</label><input id="fieldCondoName" class="form-input" type="text" maxlength="100" autocomplete="off" /></div><div class=""><label for="fieldCondoFee" class="form-label">Valor do condomínio (R$)</label><input id="fieldCondoFee" class="form-input" type="text" inputmode="numeric" placeholder="450" /></div></div>
+        <div id="condoFields" class="grid-2 stack hidden"><div class=""><label for="fieldCondoName" class="form-label">Nome do condomínio</label><input id="fieldCondoName" class="form-input" type="text" maxlength="100" autocomplete="off" /></div><div class=""><label for="fieldCondoFee" class="form-label">Valor do condomínio (R$)</label><input id="fieldCondoFee" class="form-input" type="text" inputmode="decimal" placeholder="450,80" /></div></div>
       </div>
 
       <details id="moreDetails" class="more"><summary>Metragem, cômodos e IPTU <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></summary><div>
-        <div class="grid-specs"><div class=""><label for="fieldArea" class="form-label">Terreno (m²)</label><input id="fieldArea" class="form-input" type="number" min="0" inputmode="numeric" /></div><div class=""><label for="fieldBuiltArea" class="form-label">Construída (m²)</label><input id="fieldBuiltArea" class="form-input" type="number" min="0" inputmode="numeric" /></div><div class=""><label for="fieldBedrooms" class="form-label">Quartos</label><input id="fieldBedrooms" class="form-input" type="number" min="0" inputmode="numeric" /></div><div class=""><label for="fieldSuites" class="form-label">Suítes</label><input id="fieldSuites" class="form-input" type="number" min="0" inputmode="numeric" /></div><div class=""><label for="fieldBathrooms" class="form-label">Banheiros</label><input id="fieldBathrooms" class="form-input" type="number" min="0" inputmode="numeric" /></div><div class=""><label for="fieldParking" class="form-label">Vagas</label><input id="fieldParking" class="form-input" type="number" min="0" inputmode="numeric" /></div></div>
-        <div class="grid-2"><div class=""><label for="fieldIptu" class="form-label">IPTU (R$)</label><input id="fieldIptu" class="form-input" type="text" inputmode="numeric" placeholder="1.200" /></div><div class=""><label for="fieldRegistration" class="form-label">Inscrição municipal</label><input id="fieldRegistration" class="form-input" type="text" maxlength="40" autocomplete="off" /></div></div>
+        <div class="grid-specs"><div class=""><label for="fieldArea" class="form-label">Terreno (m²)</label><input id="fieldArea" class="form-input" type="text" inputmode="decimal" autocomplete="off" placeholder="220" /></div><div class=""><label for="fieldBuiltArea" class="form-label">Construída (m²)</label><input id="fieldBuiltArea" class="form-input" type="text" inputmode="decimal" autocomplete="off" placeholder="95,5" /></div><div class=""><label for="fieldBedrooms" class="form-label">Quartos</label><input id="fieldBedrooms" class="form-input" type="number" min="0" inputmode="numeric" /></div><div class=""><label for="fieldSuites" class="form-label">Suítes</label><input id="fieldSuites" class="form-input" type="number" min="0" inputmode="numeric" /></div><div class=""><label for="fieldBathrooms" class="form-label">Banheiros</label><input id="fieldBathrooms" class="form-input" type="number" min="0" inputmode="numeric" /></div><div class=""><label for="fieldParking" class="form-label">Vagas</label><input id="fieldParking" class="form-input" type="number" min="0" inputmode="numeric" /></div></div>
+        <div class="grid-2"><div class=""><label for="fieldIptu" class="form-label">IPTU (R$)</label><input id="fieldIptu" class="form-input" type="text" inputmode="decimal" placeholder="1.200,50" /></div><div class=""><label for="fieldRegistration" class="form-label">Inscrição municipal</label><input id="fieldRegistration" class="form-input" type="text" maxlength="40" autocomplete="off" /></div></div>
       </div></details>
 
       <div><label for="fieldNotes" class="form-label">Observações</label><textarea id="fieldNotes" class="form-textarea" rows="3" maxlength="2000" placeholder="Ex: ligar após as 18h, aceita permuta, precisa de reforma"></textarea></div>
@@ -626,6 +626,20 @@
       <div><button id="btnExportJSON" class="btn-save" type="button" style="width:100%">Baixar backup</button><p id="backupLastInfo" class="field-hint" style="margin-top:8px"></p></div>
       <div><label for="importJsonInput" class="form-label">Restaurar um arquivo de backup</label><input id="importJsonInput" class="form-input" type="file" accept=".json,application/json" /><p class="field-hint" style="margin-top:6px">Você escolhe entre substituir tudo ou juntar com o que já existe.</p></div>
       <div><span class="form-label">Cópias automáticas na nuvem</span><div id="cloudBackupBox" class="field-hint">Entre em “Sincronizar” para ativar as cópias na nuvem.</div></div>
+    </div>
+  </div>
+</div>
+
+<div id="reasonModal" class="modal-backdrop hidden" style="align-items:center;padding:16px;z-index:55">
+  <div class="modal-panel" style="max-width:400px;border-radius:20px;padding:22px" role="dialog" aria-modal="true" aria-labelledby="reasonTitle" tabindex="-1">
+    <h3 id="reasonTitle" style="font-size:1.1rem">Por que descartar?</h3>
+    <div style="display:grid;gap:8px;margin-top:14px">
+      <button class="btn-secondary" type="button" data-reason="Já vendeu ou alugou">Já vendeu ou alugou</button>
+      <button class="btn-secondary" type="button" data-reason="Proprietário desistiu">Proprietário desistiu</button>
+      <button class="btn-secondary" type="button" data-reason="Fechou com outra imobiliária">Fechou com outra imobiliária</button>
+      <button class="btn-secondary" type="button" data-reason="Não responde">Não responde</button>
+      <button class="btn-secondary" type="button" data-reason="Outro">Outro</button>
+      <button id="btnReasonCancel" class="btn-link-danger" type="button" style="justify-content:center;min-height:40px">Cancelar</button>
     </div>
   </div>
 </div>
@@ -787,6 +801,36 @@
         return Number(String(val || '').replace(/\D/g, '')) || 0;
       }
 
+      /* Mantém só dígitos e uma vírgula decimal, com no máximo `decimals` casas */
+      function cleanDecimalText(val, decimals) {
+        const s = String(val == null ? '' : val).replace(/[^\d,]/g, '');
+        const i = s.indexOf(',');
+        if (i === -1) return s.slice(0, 9);
+        return s.slice(0, i).slice(0, 9) + ',' + s.slice(i + 1).replace(/,/g, '').slice(0, decimals);
+      }
+
+      /* Valor em reais com centavos: "1.200,50" */
+      function formatDecimalMoneyInput(val) {
+        const s = cleanDecimalText(val, 2);
+        const i = s.indexOf(',');
+        const intPart = i === -1 ? s : s.slice(0, i);
+        if (!intPart && i === -1) return '';
+        const formatted = intPart ? Number(intPart).toLocaleString('pt-BR') : '0';
+        return i === -1 ? formatted : formatted + ',' + s.slice(i + 1);
+      }
+
+      /* Lê "1.200,50" como 1200.5 (0 se vazio) */
+      function parseDecimalMoney(val) {
+        const n = parseFloat(String(val || '').replace(/\./g, '').replace(',', '.'));
+        return Number.isFinite(n) ? n : 0;
+      }
+
+      /* Sempre com dois centavos: "1200" vira "1.200,00" (vazio continua vazio) */
+      function formatCents(val) {
+        const s = String(val || '').trim();
+        return /\d/.test(s) ? parseDecimalMoney(s).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '';
+      }
+
       function formatMoneyBR(n) {
         return n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
       }
@@ -801,7 +845,7 @@
           ? ` ${lead.ownerName.split(' ')[0]}`
           : '';
         const typeLower = (lead.propertyType || 'imóvel').toLowerCase();
-        const place = lead.neighborhood && lead.neighborhood !== 'Sem bairro' ? ` no bairro ${lead.neighborhood}` : '';
+        const place = lead.neighborhood ? ` no bairro ${lead.neighborhood}` : '';
         const message = `Olá${ownerPart}, tudo bem? Vi seu anúncio/placa de ${typeLower}${place} e gostaria de conversar sobre a disponibilidade para trabalharmos a divulgação. Podemos falar rapidamente?`;
         return `https://wa.me/${fullNumber}?text=${encodeURIComponent(message)}`;
       }
@@ -877,7 +921,7 @@
           isSeed: keepSeed && raw.isSeed === true,
           propertyType: PROPERTY_TYPES.includes(raw.propertyType) ? raw.propertyType : 'Casa',
           purpose: PURPOSES.includes(raw.purpose) ? raw.purpose : 'Venda',
-          neighborhood: str(raw.neighborhood, 80) || 'Sem bairro',
+          neighborhood: norm(str(raw.neighborhood, 80)) === 'sem bairro' ? '' : str(raw.neighborhood, 80),
           address: str(raw.address, 200),
           ownerName: str(raw.ownerName, 100),
           phone: str(raw.phone, 30),
@@ -1538,7 +1582,7 @@
         });
       }
 
-      function setStatus(id, status) {
+      function setStatus(id, status, discardReason) {
         const lead = leads.find(l => l.id === id);
         if (!lead || !isStatus(status) || lead.status === status) return;
         // Visita precisa de data: abre o cadastro já na etapa certa
@@ -1553,12 +1597,17 @@
           showToast('Informe a data da visita e salve.');
           return;
         }
-        const message = status === 'CAPTADO' && !lead.authorized
-          ? 'Captado! Falta marcar a Autorização / LGPD.'
-          : `Etapa: ${STATUS_CONFIG[status].short}`;
+        if (status === 'DESCARTADO' && !discardReason) {
+          renderApp(); // volta o seletor para a etapa atual até escolher o motivo
+          askDiscardReason(reason => setStatus(id, status, reason));
+          return;
+        }
+        const missing = status === 'CAPTADO' ? captureMissing(lead) : '';
+        const message = missing ? `Captado! Falta ${missing}.` : `Etapa: ${STATUS_CONFIG[status].short}`;
         changeLead(id, (l) => {
           l.status = status;
           l.logs.unshift({ date: getNowFormatted(), text: `Etapa alterada para: ${STATUS_CONFIG[status].short}` });
+          if (discardReason) l.logs.unshift({ date: getNowFormatted(), text: `Motivo do descarte: ${discardReason}` });
         }, message);
         // destaca o imóvel que acabou de mudar de etapa
         document.querySelectorAll(`[data-id="${CSS.escape(id)}"]`).forEach(el => el.closest('.lead-card, .mini')?.classList.add('moveu'));
@@ -1736,7 +1785,7 @@
       }
 
       function pendingNeighborhoodLeads() {
-        return leads.filter(l => !l.isSeed && l.neighborhood === 'Sem bairro' && l.address);
+        return leads.filter(l => !l.isSeed && !l.neighborhood && l.address);
       }
 
       async function fillPendingNeighborhoods() {
@@ -1770,7 +1819,7 @@
       }
 
       function leadTitle(l) {
-        return l.neighborhood && l.neighborhood !== 'Sem bairro' ? l.neighborhood : (l.address || 'Sem bairro');
+        return l.neighborhood || l.address || 'Sem bairro';
       }
 
       /* ---------- Formulário ---------- */
@@ -1828,7 +1877,7 @@
           $('formModalTitle').textContent = 'Editar captação';
           $('leadId').value = leadToEdit.id;
           selectPropertyTypeBtn(leadToEdit.propertyType);
-          $('fieldNeighborhood').value = leadToEdit.neighborhood === 'Sem bairro' ? '' : leadToEdit.neighborhood;
+          $('fieldNeighborhood').value = leadToEdit.neighborhood;
           $('fieldPurpose').value = leadToEdit.purpose;
           $('fieldAddress').value = leadToEdit.address;
           $('fieldOwnerName').value = leadToEdit.ownerName;
@@ -1846,11 +1895,11 @@
           $('fieldParking').value = leadToEdit.parking;
           $('fieldBuiltArea').value = leadToEdit.builtArea;
           $('fieldBathrooms').value = leadToEdit.bathrooms;
-          $('fieldIptu').value = leadToEdit.iptu;
+          $('fieldIptu').value = formatCents(leadToEdit.iptu);
           $('fieldRegistration').value = leadToEdit.registration;
           $('fieldInCondo').checked = leadToEdit.inCondo;
           $('fieldCondoName').value = leadToEdit.condoName;
-          $('fieldCondoFee').value = leadToEdit.condoFee;
+          $('fieldCondoFee').value = formatCents(leadToEdit.condoFee);
           $('fieldAptBlock').value = leadToEdit.aptBlock;
           $('fieldAptFloor').value = leadToEdit.aptFloor;
           $('fieldAptUnit').value = leadToEdit.aptUnit;
@@ -1880,12 +1929,22 @@
       }
 
       function warnIfCaptadoWithoutAuth(lead) {
-        if (lead.status === 'CAPTADO' && !lead.authorized) {
-          showToast('Atenção: imóvel captado sem "Autorização / LGPD OK" marcada.');
-        }
+        const missing = lead.status === 'CAPTADO' ? captureMissing(lead) : '';
+        if (missing) showToast(`Atenção: captado ainda sem ${missing}.`);
       }
 
-      function commitLead(id, data) {
+      function captureMissing(l) {
+        const list = [!parseMoney(l.price) && 'valor', !l.area && !l.builtArea && 'metragem', !l.authorized && 'Autorização / LGPD'].filter(Boolean);
+        return list.length > 1 ? `${list.slice(0, -1).join(', ')} e ${list[list.length - 1]}` : (list[0] || '');
+      }
+
+      let onDiscardReason = null;
+      function askDiscardReason(done) {
+        onDiscardReason = done;
+        openModal('reasonModal');
+      }
+
+      function commitLead(id, data, discardReason) {
         if (id) {
           const idx = leads.findIndex(l => l.id === id);
           if (idx !== -1) {
@@ -1894,6 +1953,7 @@
             if (updated.status !== old.status) {
               updated.logs.unshift({ date: getNowFormatted(), text: `Status alterado para: ${STATUS_CONFIG[updated.status].label}` });
             }
+            if (discardReason) updated.logs.unshift({ date: getNowFormatted(), text: `Motivo do descarte: ${discardReason}` });
             leads[idx] = updated;
             showToast('Captação atualizada!');
             warnIfCaptadoWithoutAuth(updated);
@@ -1905,6 +1965,7 @@
             logs: [{ date: getNowFormatted(), text: 'Captação cadastrada no aplicativo.' }],
             createdAt: Date.now()
           }, new Set(leads.map(l => l.id)), {});
+          if (discardReason) created.logs.unshift({ date: getNowFormatted(), text: `Motivo do descarte: ${discardReason}` });
           leads.unshift(created);
           showToast('Nova captação salva!');
           warnIfCaptadoWithoutAuth(created);
@@ -1960,11 +2021,11 @@
           parking: $('fieldParking').value,
           bathrooms: $('fieldBathrooms').value,
           builtArea: $('fieldBuiltArea').value,
-          iptu: $('fieldIptu').value,
+          iptu: formatCents($('fieldIptu').value),
           registration: $('fieldRegistration').value,
           inCondo,
           condoName: inCondo ? $('fieldCondoName').value : '',
-          condoFee: inCondo ? $('fieldCondoFee').value : '',
+          condoFee: inCondo ? formatCents($('fieldCondoFee').value) : '',
           aptBlock: isApt ? $('fieldAptBlock').value : '',
           aptFloor: isApt ? $('fieldAptFloor').value : '',
           aptUnit: isApt ? $('fieldAptUnit').value : '',
@@ -1973,17 +2034,25 @@
           notes: $('fieldNotes').value
         };
 
-        const dup = leads.find(l => l.id !== id && !l.isSeed && digitsOnly(l.phone) === phoneDigits);
+        const old = leads.find(l => l.id === id);
+        const save = () => (data.status === 'DESCARTADO' && (!old || old.status !== 'DESCARTADO'))
+          ? askDiscardReason(reason => commitLead(id, data, reason))
+          : commitLead(id, data);
+        const byPhone = leads.find(l => l.id !== id && !l.isSeed && digitsOnly(l.phone) === phoneDigits);
+        // endereço igual só conta quando tem número; apartamentos diferentes não são repetidos
+        const where = l => [l.address, l.neighborhood, l.aptBlock, l.aptUnit].map(norm).join('|');
+        const dup = byPhone || (/\d/.test(data.address) && leads.find(l => l.id !== id && !l.isSeed && where(l) === where(data)));
         if (dup) {
+          const what = byPhone ? 'telefone' : 'endereço';
           openConfirm(
-            'Telefone já cadastrado',
-            `Este telefone já está em "${dup.ownerName || 'Proprietário'} — ${dup.neighborhood}". Deseja salvar mesmo assim?`,
-            () => commitLead(id, data),
+            byPhone ? 'Telefone já cadastrado' : 'Endereço já cadastrado',
+            `Este ${what} já está em "${dup.ownerName || 'Proprietário'} — ${leadTitle(dup)}". Deseja salvar mesmo assim?`,
+            save,
             { okLabel: 'Salvar mesmo assim', danger: false }
           );
           return;
         }
-        commitLead(id, data);
+        save();
       });
 
       ['fieldNeighborhood', 'fieldPhone'].forEach(fid => {
@@ -2060,8 +2129,25 @@
         }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 });
       });
       $('fieldPrice').addEventListener('input', (e) => { e.target.value = formatCurrencyInput(e.target.value); });
-      $('fieldIptu').addEventListener('input', (e) => { e.target.value = formatCurrencyInput(e.target.value); });
-      $('fieldCondoFee').addEventListener('input', (e) => { e.target.value = formatCurrencyInput(e.target.value); });
+      $('fieldIptu').addEventListener('input', (e) => {
+        const el = e.target;
+        let v = el.value;
+        // ponto digitado no teclado vale como vírgula
+        if (e.data === '.' && el.selectionStart) v = v.slice(0, el.selectionStart - 1) + ',' + v.slice(el.selectionStart);
+        el.value = formatDecimalMoneyInput(v);
+      });
+      $('fieldIptu').addEventListener('change', (e) => { e.target.value = formatCents(e.target.value); });
+      $('fieldCondoFee').addEventListener('input', (e) => {
+        const el = e.target;
+        let v = el.value;
+        // ponto digitado no teclado vale como vírgula
+        if (e.data === '.' && el.selectionStart) v = v.slice(0, el.selectionStart - 1) + ',' + v.slice(el.selectionStart);
+        el.value = formatDecimalMoneyInput(v);
+      });
+      $('fieldCondoFee').addEventListener('change', (e) => { e.target.value = formatCents(e.target.value); });
+      ['fieldArea', 'fieldBuiltArea'].forEach(fid => {
+        $(fid).addEventListener('input', (e) => { e.target.value = cleanDecimalText(e.target.value.replace('.', ','), 2); });
+      });
       $('fieldInCondo').addEventListener('change', updateCondoFields);
       $('fieldStatus').addEventListener('change', updateVisitFields);
       $('btnCalendar').addEventListener('click', () => {
@@ -2135,7 +2221,7 @@
         }
         if (lead.inCondo) {
           addExtra('Condomínio', lead.condoName);
-          addExtra('Valor do condomínio', lead.condoFee ? `R$ ${lead.condoFee}` : '');
+          addExtra('Valor do condomínio', lead.condoFee ? `R$ ${formatCents(lead.condoFee)}` : '');
         }
         if (lead.visitDate) {
           addExtra('Visita', `${formatBR(lead.visitDate)}${lead.visitTime ? ' às ' + lead.visitTime : ''}`);
@@ -2143,7 +2229,7 @@
             addExtra('Google Agenda', lead.calendarEventId ? 'Enviada' : 'Pendente (envie pela Agenda)');
           }
         }
-        addExtra('Valor do IPTU', lead.iptu ? `R$ ${lead.iptu}` : '');
+        addExtra('Valor do IPTU', lead.iptu ? `R$ ${formatCents(lead.iptu)}` : '');
         addExtra('Inscrição municipal', lead.registration);
         const extraEl = $('detailExtra');
         extraEl.innerHTML = extra.join('');
@@ -2226,6 +2312,14 @@
         const b = e.target.closest('[data-stage]');
         if (b) setStatus(activeDetailId, b.dataset.stage);
       });
+      $('reasonModal').addEventListener('click', (e) => {
+        const reason = e.target.closest('[data-reason]');
+        if (!reason && !e.target.closest('#btnReasonCancel')) return;
+        const done = onDiscardReason;
+        onDiscardReason = null;
+        closeModal('reasonModal');
+        if (reason && done) done(reason.dataset.reason);
+      });
       $('btnDiscard').addEventListener('click', () => {
         const lead = leads.find(l => l.id === activeDetailId);
         if (lead) setStatus(lead.id, lead.status === 'DESCARTADO' ? 'IDENTIFICADO' : 'DESCARTADO');
@@ -2295,8 +2389,11 @@
         setTimeout(() => URL.revokeObjectURL(url), 1000);
       }
 
+      const decCsv = (v) => { const n = parseDecimalMoney(v); return n ? String(n).replace('.', ',') : ''; };
+
       function exportToCSV() {
-        if (leads.length === 0) { showToast('Não há dados para exportar.'); return; }
+        const own = leads.filter(l => !l.isSeed);
+        if (!own.length) { showToast(leads.length ? 'Só há exemplos: não há o que exportar.' : 'Não há dados para exportar.'); return; }
         const headers = [
           'Tipo', 'Finalidade', 'Bairro', 'Endereco', 'Proprietario', 'Telefone', 'Origem', 'Status',
           'Retornar em', 'Horario do retorno', 'Valor (R$)', 'Terreno (m2)', 'Construida (m2)', 'Quartos', 'Suites', 'Banheiros', 'Vagas',
@@ -2304,11 +2401,11 @@
           'Bloco', 'Andar', 'Apartamento', 'Data da visita', 'Horario da visita',
           'Autorizacao OK', 'Fotos OK', 'Observacoes', 'Criado em'
         ];
-        const rows = leads.map(l => [
+        const rows = own.map(l => [
           l.propertyType, l.purpose, l.neighborhood, l.address, l.ownerName, l.phone, l.source,
           STATUS_CONFIG[l.status].label, formatBR(l.followUp), l.followUpTime,
           digitsOnly(l.price), l.area, l.builtArea, l.bedrooms, l.suites, l.bathrooms, l.parking,
-          l.registration, digitsOnly(l.iptu), l.inCondo ? 'Sim' : 'Não', l.condoName, digitsOnly(l.condoFee),
+          l.registration, decCsv(l.iptu), l.inCondo ? 'Sim' : 'Não', l.condoName, decCsv(l.condoFee),
           l.aptBlock, l.aptFloor, l.aptUnit, formatBR(l.visitDate), l.visitTime,
           l.authorized ? 'Sim' : 'Não', l.hasPhotos ? 'Sim' : 'Não', l.notes,
           formatStamp(new Date(l.createdAt))
