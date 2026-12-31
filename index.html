@@ -544,7 +544,7 @@
       <div class="group">
         <h3 class="group-title">Negócio</h3>
         <div class="grid-2">
-          <div class=""><label for="fieldPrice" class="form-label">Valor pedido (R$)</label><input id="fieldPrice" class="form-input" type="text" inputmode="numeric" autocomplete="off" placeholder="450.000" /></div>
+          <div class=""><label for="fieldPrice" class="form-label">Valor pedido (R$)</label><input id="fieldPrice" class="form-input" type="text" inputmode="decimal" autocomplete="off" placeholder="450.000,00" /></div>
           <div><label for="fieldPurpose" class="form-label">Finalidade</label><select id="fieldPurpose" class="form-select"><option value="Venda">Venda</option><option value="Locação">Locação</option><option value="Ambos">Venda e locação</option></select></div>
           <div><label for="fieldSource" class="form-label">Origem</label><select id="fieldSource" class="form-select"><option value="Placa na rua">Placa na rua</option><option value="OLX / Portal">OLX / Portal</option><option value="Indicação">Indicação</option><option value="Porteiro / Vizinho">Porteiro / Vizinho</option><option value="Outro">Outro</option></select></div>
           <div><label for="fieldStatus" class="form-label">Etapa</label><select id="fieldStatus" class="form-select"><option value="IDENTIFICADO">Identificado</option><option value="CONTATO_INICIADO">Contato feito</option><option value="VISITA_AGENDADA">Visita agendada</option><option value="CAPTADO">Captado</option><option value="DESCARTADO">Descartado</option></select></div>
@@ -790,15 +790,9 @@
         return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
       }
 
-      function formatCurrencyInput(val) {
-        const digits = val.replace(/\D/g, '').slice(0, 12);
-        if (!digits) return '';
-        return Number(digits).toLocaleString('pt-BR');
-      }
-
-      /* Converte "450.000" em 450000 (0 se vazio) */
+      /* Converte "450.000" ou "450.000,00" em 450000 (0 se vazio) */
       function parseMoney(val) {
-        return Number(String(val || '').replace(/\D/g, '')) || 0;
+        return Number(String(val || '').replace(/[^\d,]/g, '').replace(',', '.')) || 0;
       }
 
       /* Mantém só dígitos e uma vírgula decimal, com no máximo `decimals` casas */
@@ -828,11 +822,11 @@
       /* Sempre com dois centavos: "1200" vira "1.200,00" (vazio continua vazio) */
       function formatCents(val) {
         const s = String(val || '').trim();
-        return /\d/.test(s) ? parseDecimalMoney(s).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '';
+        return /\d/.test(s) ? parseMoney(s).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '';
       }
 
       function formatMoneyBR(n) {
-        return n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+        return n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2 });
       }
 
       /* Retorna a URL do WhatsApp ou null se o telefone for inválido */
@@ -1515,7 +1509,7 @@
                 </div>
               </div>
               <div class="card-price-row">
-                <span class="card-price${lead.price ? '' : ' empty'}">${lead.price ? 'R$ ' + escapeHtml(lead.price) : 'Valor a consultar'}</span>
+                <span class="card-price${lead.price ? '' : ' empty'}">${lead.price ? 'R$ ' + escapeHtml(formatCents(lead.price)) : 'Valor a consultar'}</span>
                 ${specsHtml(lead)}
               </div>
               <div class="card-owner"><span>${escapeHtml(lead.ownerName || 'Proprietário')}</span><small>${escapeHtml(lead.phone)}</small></div>
@@ -1551,7 +1545,7 @@
                    aria-label="Abrir detalhes: ${escapeHtml(lead.propertyType)} em ${escapeHtml(leadTitle(lead))}">
                 <div class="mini-title">${escapeHtml(leadTitle(lead))}</div>
                 <small>${escapeHtml(lead.ownerName || 'Proprietário')}, ${escapeHtml(lead.propertyType.toLowerCase())}</small>
-                ${lead.price ? `<span class="mini-price">R$ ${escapeHtml(lead.price)}</span>` : ''}
+                ${lead.price ? `<span class="mini-price">R$ ${escapeHtml(formatCents(lead.price))}</span>` : ''}
                 ${followBadge(lead) ? `<div class="badges">${followBadge(lead)}</div>` : ''}
                 <div class="mini-actions">${statusSelectHtml(lead)}${callButtonHtml(lead)}${waButtonHtml(lead, 'btn-wa', 16, '')}</div>
               </div>`).join('') : '<div class="col-empty">Nenhum imóvel nesta etapa</div>'}
@@ -1888,7 +1882,7 @@
           $('fieldFollowUpTime').value = leadToEdit.followUpTime;
           $('fieldVisitDate').value = leadToEdit.visitDate;
           $('fieldVisitTime').value = leadToEdit.visitTime;
-          $('fieldPrice').value = leadToEdit.price;
+          $('fieldPrice').value = formatCents(leadToEdit.price);
           $('fieldArea').value = leadToEdit.area;
           $('fieldBedrooms').value = leadToEdit.bedrooms;
           $('fieldSuites').value = leadToEdit.suites;
@@ -2014,7 +2008,7 @@
           followUpTime: $('fieldFollowUp').value ? $('fieldFollowUpTime').value : '',
           visitDate: isVisit ? $('fieldVisitDate').value : '',
           visitTime: isVisit ? $('fieldVisitTime').value : '',
-          price: $('fieldPrice').value,
+          price: formatCents($('fieldPrice').value),
           area: $('fieldArea').value,
           bedrooms: $('fieldBedrooms').value,
           suites: $('fieldSuites').value,
@@ -2128,7 +2122,14 @@
           fail(err && err.code === 1 ? 'Localização bloqueada. Libere nas permissões do navegador ou digite o endereço.' : 'Não consegui a localização. Digite o endereço.');
         }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 });
       });
-      $('fieldPrice').addEventListener('input', (e) => { e.target.value = formatCurrencyInput(e.target.value); });
+      $('fieldPrice').addEventListener('input', (e) => {
+        const el = e.target;
+        let v = el.value;
+        // ponto digitado no teclado vale como vírgula
+        if (e.data === '.' && el.selectionStart) v = v.slice(0, el.selectionStart - 1) + ',' + v.slice(el.selectionStart);
+        el.value = formatDecimalMoneyInput(v);
+      });
+      $('fieldPrice').addEventListener('change', (e) => { e.target.value = formatCents(e.target.value); });
       $('fieldIptu').addEventListener('input', (e) => {
         const el = e.target;
         let v = el.value;
@@ -2189,7 +2190,7 @@
           wa.tabIndex = -1;
         }
 
-        $('detailPrice').textContent = lead.price ? `R$ ${lead.price}` : 'A consultar';
+        $('detailPrice').textContent = lead.price ? `R$ ${formatCents(lead.price)}` : 'A consultar';
         const areaParts = [
           lead.area ? `Terreno ${lead.area} m²` : '',
           lead.builtArea ? `Construída ${lead.builtArea} m²` : ''
@@ -2404,7 +2405,7 @@
         const rows = own.map(l => [
           l.propertyType, l.purpose, l.neighborhood, l.address, l.ownerName, l.phone, l.source,
           STATUS_CONFIG[l.status].label, formatBR(l.followUp), l.followUpTime,
-          digitsOnly(l.price), l.area, l.builtArea, l.bedrooms, l.suites, l.bathrooms, l.parking,
+          decCsv(l.price), l.area, l.builtArea, l.bedrooms, l.suites, l.bathrooms, l.parking,
           l.registration, decCsv(l.iptu), l.inCondo ? 'Sim' : 'Não', l.condoName, decCsv(l.condoFee),
           l.aptBlock, l.aptFloor, l.aptUnit, formatBR(l.visitDate), l.visitTime,
           l.authorized ? 'Sim' : 'Não', l.hasPhotos ? 'Sim' : 'Não', l.notes,
