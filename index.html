@@ -414,6 +414,8 @@
       .summary.sem-valor .funnel { margin-top: 0; }
       .kpi { padding: 4px 8px; }
     }
+    .motivo-chip { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); font-size: .86rem; font-weight: 600; }
+    .motivo-chip.sel { border-color: var(--brand); background: var(--brand-soft); }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
     @media print { .nav, .topbar, .toolbar, .toast-box { display: none !important; } body { padding: 0; } }
   </style>
@@ -566,6 +568,10 @@
         <div class="grid-specs"><div class=""><label for="fieldArea" class="form-label">Terreno (m²)</label><input id="fieldArea" class="form-input" type="text" inputmode="decimal" autocomplete="off" placeholder="220" /></div><div class=""><label for="fieldBuiltArea" class="form-label">Construída (m²)</label><input id="fieldBuiltArea" class="form-input" type="text" inputmode="decimal" autocomplete="off" placeholder="95,5" /></div><div class=""><label for="fieldBedrooms" class="form-label">Quartos</label><input id="fieldBedrooms" class="form-input" type="number" min="0" inputmode="numeric" /></div><div class=""><label for="fieldSuites" class="form-label">Suítes</label><input id="fieldSuites" class="form-input" type="number" min="0" inputmode="numeric" /></div><div class=""><label for="fieldBathrooms" class="form-label">Banheiros</label><input id="fieldBathrooms" class="form-input" type="number" min="0" inputmode="numeric" /></div><div class=""><label for="fieldParking" class="form-label">Vagas</label><input id="fieldParking" class="form-input" type="number" min="0" inputmode="numeric" /></div></div>
         <div class="grid-2"><div class=""><label for="fieldIptu" class="form-label">IPTU (R$)</label><input id="fieldIptu" class="form-input" type="text" inputmode="decimal" placeholder="1.200,50" /></div><div class=""><label for="fieldRegistration" class="form-label">Inscrição municipal</label><input id="fieldRegistration" class="form-input" type="text" maxlength="40" autocomplete="off" /></div></div>
       </div></details>
+
+      <div><label for="fieldSaleReason" class="form-label">Motivo da venda</label>
+        <div id="motivoChips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px"><button type="button" class="motivo-chip" data-motivo="Reinvestir">Reinvestir</button><button type="button" class="motivo-chip" data-motivo="Partilha de herança">Partilha de herança</button><button type="button" class="motivo-chip" data-motivo="Comprar maior">Comprar maior</button><button type="button" class="motivo-chip" data-motivo="Comprar menor">Comprar menor</button></div>
+        <input id="fieldSaleReason" class="form-input" type="text" maxlength="120" autocomplete="off" placeholder="Toque acima ou escreva outro motivo" /></div>
 
       <div><label for="fieldNotes" class="form-label">Observações</label><textarea id="fieldNotes" class="form-textarea" rows="3" maxlength="2000" placeholder="Ex: ligar após as 18h, aceita permuta, precisa de reforma"></textarea></div>
       <div class="checks-row">
@@ -948,6 +954,7 @@
           authorized: raw.authorized === true,
           hasPhotos: raw.hasPhotos === true,
           notes: str(raw.notes, 2000),
+          saleReason: str(raw.saleReason, 120),
           followUp: ISO_RE.test(raw.followUp || '') ? raw.followUp : '',
           logs,
           createdAt: created,
@@ -1251,7 +1258,7 @@
       function matchesSearch(lead, q) {
         const qn = norm(q);
         const qd = digitsOnly(q);
-        const hay = norm([lead.ownerName, lead.phone, lead.neighborhood, lead.address, lead.notes, lead.propertyType, lead.source, lead.condoName, lead.registration].join(' '));
+        const hay = norm([lead.ownerName, lead.phone, lead.neighborhood, lead.address, lead.notes, lead.saleReason, lead.propertyType, lead.source, lead.condoName, lead.registration].join(' '));
         if (hay.includes(qn)) return true;
         return qd.length >= 3 && digitsOnly(lead.phone).includes(qd);
       }
@@ -1900,6 +1907,7 @@
           $('fieldAuthorized').checked = leadToEdit.authorized;
           $('fieldHasPhotos').checked = leadToEdit.hasPhotos;
           $('fieldNotes').value = leadToEdit.notes;
+          $('fieldSaleReason').value = leadToEdit.saleReason;
         } else {
           $('formModalTitle').textContent = 'Nova captação';
           $('leadId').value = '';
@@ -1908,6 +1916,7 @@
         }
         updateCondoFields();
         updateVisitFields();
+        marcarMotivo();
         $('moreDetails').open = ['fieldArea', 'fieldBuiltArea', 'fieldBedrooms', 'fieldSuites', 'fieldBathrooms', 'fieldParking', 'fieldIptu', 'fieldRegistration'].some(f => $(f).value);
         formDirty = false;
         openModal('formModal');
@@ -2025,7 +2034,8 @@
           aptUnit: isApt ? $('fieldAptUnit').value : '',
           authorized: $('fieldAuthorized').checked,
           hasPhotos: $('fieldHasPhotos').checked,
-          notes: $('fieldNotes').value
+          notes: $('fieldNotes').value,
+          saleReason: $('fieldSaleReason').value
         };
 
         const old = leads.find(l => l.id === id);
@@ -2230,6 +2240,7 @@
             addExtra('Google Agenda', lead.calendarEventId ? 'Enviada' : 'Pendente (envie pela Agenda)');
           }
         }
+        addExtra('Motivo da venda', lead.saleReason);
         addExtra('Valor do IPTU', lead.iptu ? `R$ ${formatCents(lead.iptu)}` : '');
         addExtra('Inscrição municipal', lead.registration);
         const extraEl = $('detailExtra');
@@ -2312,6 +2323,18 @@
       $('detailStages').addEventListener('click', (e) => {
         const b = e.target.closest('[data-stage]');
         if (b) setStatus(activeDetailId, b.dataset.stage);
+      });
+      function marcarMotivo() {
+        const v = $('fieldSaleReason').value;
+        document.querySelectorAll('[data-motivo]').forEach(c => { c.classList.toggle('sel', c.dataset.motivo === v); c.setAttribute('aria-pressed', c.dataset.motivo === v); });
+      }
+      $('fieldSaleReason').addEventListener('input', marcarMotivo);
+      $('motivoChips').addEventListener('click', (e) => {
+        const chip = e.target.closest('[data-motivo]');
+        if (!chip) return;
+        $('fieldSaleReason').value = chip.dataset.motivo;
+        marcarMotivo();
+        formDirty = true;
       });
       $('reasonModal').addEventListener('click', (e) => {
         const reason = e.target.closest('[data-reason]');
@@ -2400,7 +2423,7 @@
           'Retornar em', 'Horario do retorno', 'Valor (R$)', 'Terreno (m2)', 'Construida (m2)', 'Quartos', 'Suites', 'Banheiros', 'Vagas',
           'Inscricao municipal', 'IPTU (R$)', 'Em condominio', 'Condominio', 'Valor condominio (R$)',
           'Bloco', 'Andar', 'Apartamento', 'Data da visita', 'Horario da visita',
-          'Autorizacao OK', 'Fotos OK', 'Observacoes', 'Criado em'
+          'Autorizacao OK', 'Fotos OK', 'Motivo da venda', 'Observacoes', 'Criado em'
         ];
         const rows = own.map(l => [
           l.propertyType, l.purpose, l.neighborhood, l.address, l.ownerName, l.phone, l.source,
@@ -2408,7 +2431,7 @@
           decCsv(l.price), l.area, l.builtArea, l.bedrooms, l.suites, l.bathrooms, l.parking,
           l.registration, decCsv(l.iptu), l.inCondo ? 'Sim' : 'Não', l.condoName, decCsv(l.condoFee),
           l.aptBlock, l.aptFloor, l.aptUnit, formatBR(l.visitDate), l.visitTime,
-          l.authorized ? 'Sim' : 'Não', l.hasPhotos ? 'Sim' : 'Não', l.notes,
+          l.authorized ? 'Sim' : 'Não', l.hasPhotos ? 'Sim' : 'Não', l.saleReason, l.notes,
           formatStamp(new Date(l.createdAt))
         ]);
         const csv = '﻿' + [headers, ...rows].map(r => r.map(csvCell).join(';')).join('\r\n');
